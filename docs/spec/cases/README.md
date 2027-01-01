@@ -21,3 +21,10 @@ fdoy(from_day_of_year: year, f64 bits, scale) togreg(to_gregorian in scale arg2)
 fields(year day_of_month hours minutes seconds milliseconds microseconds nanoseconds month_name) diy(duration_in_year)
 ydoy(year_days_of_year) hms(with_hms) hmss(with_hms_strict) hmsf(with_hms_from) timef(with_time_from) ediff(a - b)
 efloor eceil eround`.
+
+Formatting: `fdbg(Debug of Format::from_str(arg1), or "ERR <Debug> | <Display>") edisp(tab-separated: Display, Debug, {:x}, {:X}, {:e}, {:E}, {:o}, {:p})
+iso(to_isoformat) rfc(to_rfc3339) gstr(to_gregorian_str) fmt(Formatter::new: epoch, format string or constant name)
+fmttz(Formatter::with_timezone: epoch, offset, format or constant name)`.
+
+Parsing: `eparse(Epoch::from_str) tsparse(TimeScale::from_str) wparse(Weekday::from_str) mparse(MonthName::from_str)`; the enum results are the
+`Debug` text of the whole `Result`; `PANIC <message>` marks a panic.
