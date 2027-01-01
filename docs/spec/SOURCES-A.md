@@ -41,7 +41,8 @@ Inputs are random values of every magnitude plus the boundaries of the range; de
 | `JD`, `MJD`, `SEC` strings | 97 889 | 0 |
 | names of weekdays and months | 20 000 each | 0 |
 | parsing by format, while fitting | see 05b | 0 in the final runs |
-| parsing by format, new seeds | 1 800 000 | 0 |
+| parsing by format, new seeds, no `?` in the format | 1 800 000 | 0 |
+| parsing by format with `?` items (gap reported by the implementer's comparison with the crate, then confirmed) | 1 000 000 | 0 |
 | `TimeSeries`, while fitting; new seeds | 104 000; 104 000 | 0 |
 
 Golden cases in `cases/` were produced by the crate, not by the models.
