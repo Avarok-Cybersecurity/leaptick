@@ -1,0 +1,74 @@
+# GeoHarness's project-site generator (adapter project) reads this file: the values it cannot derive
+# from Cargo.toml, geoharness.toml, the generated .avarok/site.json or the committed benchmark
+# results. Reference: GeoHarness docs/project-sites.md.
+
+contact = "contact@avarok.net"
+docsDirs = ["docs", "docs/design"]
+docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how equal results are checked and the benchmark method."
+homeCards = ["How it works", "What this does not prove"]
+
+[software]
+programmingLanguage = ["Rust"]
+applicationSubCategory = "Rust library"
+
+[hero]
+headline = "The same moment on every clock, with no dependencies instead of {replaces.name}'s 19."
+lede = "Converts between UTC with its leap seconds, TAI, TT, ET, TDB and the times of GPS, Galileo, BeiDou, QZSS and NavIC, exact to the nanosecond. The API and the results are those of hifitime 4.3, whose tests pass unmodified. MIT OR Apache-2.0, no unsafe."
+actions = [
+  { label = "Get started", href = "/#quick-start" },
+  { label = "See the benchmarks", href = "/#benchmarks" },
+]
+migration = [
+  "# Cargo.toml: migrating is one line",
+  " [dependencies]",
+  "- hifitime = \"4.3\"",
+  "+ hifitime = { package = \"leaptick\", version = \"=0.1.0\" }",
+]
+
+[[stats]]
+label = "faster than hifitime 4.3.3"
+sub = "{ours} vs {theirs} ns · a satellite navigation record's epoch to its GPS week"
+from = { file = "bench/results/2027-01-01-amd-epyc-9v74-80-core-processor.jsonl", key = "library", where = { workload = "real-navigation-to-gps-week" }, metric = "ns", ours = "leaptick", theirs = "hifitime", better = "lower" }
+
+[[stats]]
+label = "of hifitime's default tests pass"
+sub = "the tests of hifitime 4.3.3 for its default features, unmodified, in CI on every change"
+value = "131 / 131"
+
+[[stats]]
+label = "dependencies"
+sub = "all levels, default features; hifitime 4.3.3 has 19"
+value = "0"
+
+[bench]
+file = "bench/results/2027-01-01-amd-epyc-9v74-80-core-processor.jsonl"
+key = "library"
+where = { workload = "real-navigation-to-gps-week" }
+metric = "ns"
+title = "The epoch of a satellite navigation record to its GPS week"
+caption = "Median of {runs} processes on an {cpu}. Raw data is committed; the chart is generated from it."
+unit = "ns, lower is better"
+rows = [
+  { match = "leaptick", label = "leaptick 0.1.0", ours = true },
+  { match = "hifitime", label = "hifitime 4.3.3", ours = false },
+]
+
+[[nav]]
+label = "Docs"
+href = "/docs/"
+
+[[nav]]
+label = "Benchmarks"
+href = "/#benchmarks"
+
+[[nav]]
+label = "Compatibility"
+href = "/docs/compat/"
+
+[[nav]]
+label = "GitHub"
+href = "{repo}"
+
+[[nav]]
+label = "crates.io"
+href = "{registry}"

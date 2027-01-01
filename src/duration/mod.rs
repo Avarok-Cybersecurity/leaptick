@@ -5,7 +5,7 @@ use crate::errors::DurationError;
 use crate::{HifitimeError, Unit, NANOSECONDS_PER_CENTURY as CENTURY};
 
 mod arith;
-mod float;
+pub(crate) mod float;
 mod parse;
 mod parts;
 mod round;
@@ -68,6 +68,14 @@ impl Duration {
     #[inline]
     pub const fn from_truncated_nanoseconds(nanos: i64) -> Self {
         let century = CENTURY as i64;
+        if nanos >= 0 && nanos < 2 * century {
+            // From 1900 to 2100 for an epoch: no division, and no branch in the year 2000.
+            let past_first = (nanos >= century) as i64;
+            return Self {
+                centuries: past_first as i16,
+                nanoseconds: (nanos - past_first * century) as u64,
+            };
+        }
         Self {
             centuries: nanos.div_euclid(century) as i16,
             nanoseconds: nanos.rem_euclid(century) as u64,

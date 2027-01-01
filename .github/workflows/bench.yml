@@ -5,9 +5,20 @@ name: Benchmarks
 
 on:
   workflow_dispatch:
+  # The benchmark program itself changed: measure with it once.
+  pull_request:
+    paths:
+      - bench/src/**
+      - bench/Cargo.toml
+      - scripts/bench/drive.mjs
+      - .github/workflows/bench.yml
 
 permissions:
   contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   measure:

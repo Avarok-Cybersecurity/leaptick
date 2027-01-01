@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 698" width="900" height="698" role="img" aria-label="Calendar and text">
+<rect width="900" height="698" fill="#15131d"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#f1eefb">Calendar and text</text>
+<text x="20" y="52" font-size="13" fill="#b9b2cf">Millions per second on one core, higher is better</text>
+<line x1="230.0" y1="70" x2="230.0" y2="654" stroke="#2e2a3b"/>
+<text x="230.0" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">0</text>
+<line x1="326.7" y1="70" x2="326.7" y2="654" stroke="#2e2a3b"/>
+<text x="326.7" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">20</text>
+<line x1="423.3" y1="70" x2="423.3" y2="654" stroke="#2e2a3b"/>
+<text x="423.3" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">40</text>
+<line x1="520.0" y1="70" x2="520.0" y2="654" stroke="#2e2a3b"/>
+<text x="520.0" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">60</text>
+<line x1="616.7" y1="70" x2="616.7" y2="654" stroke="#2e2a3b"/>
+<text x="616.7" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">80</text>
+<line x1="713.3" y1="70" x2="713.3" y2="654" stroke="#2e2a3b"/>
+<text x="713.3" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">100</text>
+<line x1="810.0" y1="70" x2="810.0" y2="654" stroke="#2e2a3b"/>
+<text x="810.0" y="668" font-size="11" text-anchor="middle" fill="#b9b2cf">120</text>
+<text x="220" y="96" font-size="13" text-anchor="end" fill="#f1eefb">date to epoch</text>
+<rect x="230" y="76" width="473.5" height="15" rx="2" fill="#a5b4fc"/>
+<text x="709.5" y="88" font-size="11" fill="#b9b2cf">98.0 M/s</text>
+<rect x="230" y="94" width="28.4" height="15" rx="2" fill="#6b6680"/>
+<text x="264.4" y="106" font-size="11" fill="#b9b2cf">5.9 M/s</text>
+<text x="220" y="148" font-size="13" text-anchor="end" fill="#f1eefb">epoch to date</text>
+<rect x="230" y="128" width="536.4" height="15" rx="2" fill="#a5b4fc"/>
+<text x="772.4" y="140" font-size="11" fill="#b9b2cf">111 M/s</text>
+<rect x="230" y="146" width="115.4" height="15" rx="2" fill="#6b6680"/>
+<text x="351.4" y="158" font-size="11" fill="#b9b2cf">23.9 M/s</text>
+<text x="220" y="200" font-size="13" text-anchor="end" fill="#f1eefb">GPS epoch to UTC date</text>
+<rect x="230" y="180" width="286.5" height="15" rx="2" fill="#a5b4fc"/>
+<text x="522.5" y="192" font-size="11" fill="#b9b2cf">59.3 M/s</text>
+<rect x="230" y="198" width="60.1" height="15" rx="2" fill="#6b6680"/>
+<text x="296.1" y="210" font-size="11" fill="#b9b2cf">12.4 M/s</text>
+<text x="220" y="252" font-size="13" text-anchor="end" fill="#f1eefb">day of the year</text>
+<rect x="230" y="232" width="256.3" height="15" rx="2" fill="#a5b4fc"/>
+<text x="492.3" y="244" font-size="11" fill="#b9b2cf">53.0 M/s</text>
+<rect x="230" y="250" width="22.5" height="15" rx="2" fill="#6b6680"/>
+<text x="258.5" y="262" font-size="11" fill="#b9b2cf">4.7 M/s</text>
+<text x="220" y="304" font-size="13" text-anchor="end" fill="#f1eefb">read ISO 8601</text>
+<rect x="230" y="284" width="133.4" height="15" rx="2" fill="#a5b4fc"/>
+<text x="369.4" y="296" font-size="11" fill="#b9b2cf">27.6 M/s</text>
+<rect x="230" y="302" width="18.3" height="15" rx="2" fill="#6b6680"/>
+<text x="254.3" y="314" font-size="11" fill="#b9b2cf">3.8 M/s</text>
+<text x="220" y="356" font-size="13" text-anchor="end" fill="#f1eefb">read RFC 3339</text>
+<rect x="230" y="336" width="130.6" height="15" rx="2" fill="#a5b4fc"/>
+<text x="366.6" y="348" font-size="11" fill="#b9b2cf">27.0 M/s</text>
+<rect x="230" y="354" width="17.8" height="15" rx="2" fill="#6b6680"/>
+<text x="253.8" y="366" font-size="11" fill="#b9b2cf">3.7 M/s</text>
+<text x="220" y="408" font-size="13" text-anchor="end" fill="#f1eefb">read with a format</text>
+<rect x="230" y="388" width="37.5" height="15" rx="2" fill="#a5b4fc"/>
+<text x="273.5" y="400" font-size="11" fill="#b9b2cf">7.8 M/s</text>
+<rect x="230" y="406" width="17.0" height="15" rx="2" fill="#6b6680"/>
+<text x="253.0" y="418" font-size="11" fill="#b9b2cf">3.5 M/s</text>
+<text x="220" y="460" font-size="13" text-anchor="end" fill="#f1eefb">write ISO 8601</text>
+<rect x="230" y="440" width="91.0" height="15" rx="2" fill="#a5b4fc"/>
+<text x="327.0" y="452" font-size="11" fill="#b9b2cf">18.8 M/s</text>
+<rect x="230" y="458" width="27.6" height="15" rx="2" fill="#6b6680"/>
+<text x="263.6" y="470" font-size="11" fill="#b9b2cf">5.7 M/s</text>
+<text x="220" y="512" font-size="13" text-anchor="end" fill="#f1eefb">write RFC 3339</text>
+<rect x="230" y="492" width="103.0" height="15" rx="2" fill="#a5b4fc"/>
+<text x="339.0" y="504" font-size="11" fill="#b9b2cf">21.3 M/s</text>
+<rect x="230" y="510" width="20.2" height="15" rx="2" fill="#6b6680"/>
+<text x="256.2" y="522" font-size="11" fill="#b9b2cf">4.2 M/s</text>
+<text x="220" y="564" font-size="13" text-anchor="end" fill="#f1eefb">write with a format</text>
+<rect x="230" y="544" width="54.4" height="15" rx="2" fill="#a5b4fc"/>
+<text x="290.4" y="556" font-size="11" fill="#b9b2cf">11.2 M/s</text>
+<rect x="230" y="562" width="16.8" height="15" rx="2" fill="#6b6680"/>
+<text x="252.8" y="574" font-size="11" fill="#b9b2cf">3.5 M/s</text>
+<text x="220" y="616" font-size="13" text-anchor="end" fill="#f1eefb">write a duration</text>
+<rect x="230" y="596" width="71.4" height="15" rx="2" fill="#a5b4fc"/>
+<text x="307.4" y="608" font-size="11" fill="#b9b2cf">14.8 M/s</text>
+<rect x="230" y="614" width="25.5" height="15" rx="2" fill="#6b6680"/>
+<text x="261.5" y="626" font-size="11" fill="#b9b2cf">5.3 M/s</text>
+<rect x="20" y="682" width="10" height="10" rx="2" fill="#a5b4fc"/>
+<text x="34" y="691" font-size="11" fill="#f1eefb">leaptick 0.1.0</text>
+<rect x="170" y="682" width="10" height="10" rx="2" fill="#6b6680"/>
+<text x="184" y="691" font-size="11" fill="#f1eefb">hifitime 4.3.3</text>
+</g></svg>

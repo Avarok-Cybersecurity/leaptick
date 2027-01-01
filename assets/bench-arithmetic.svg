@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 594" width="900" height="594" role="img" aria-label="Arithmetic on one scale">
+<rect width="900" height="594" fill="#fcfcfb"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#17151f">Arithmetic on one scale</text>
+<text x="20" y="52" font-size="13" fill="#55516a">Millions per second on one core, higher is better</text>
+<line x1="230.0" y1="70" x2="230.0" y2="550" stroke="#e4e2ea"/>
+<text x="230.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">0</text>
+<line x1="346.0" y1="70" x2="346.0" y2="550" stroke="#e4e2ea"/>
+<text x="346.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">250</text>
+<line x1="462.0" y1="70" x2="462.0" y2="550" stroke="#e4e2ea"/>
+<text x="462.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">500</text>
+<line x1="578.0" y1="70" x2="578.0" y2="550" stroke="#e4e2ea"/>
+<text x="578.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">750</text>
+<line x1="694.0" y1="70" x2="694.0" y2="550" stroke="#e4e2ea"/>
+<text x="694.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">1,000</text>
+<line x1="810.0" y1="70" x2="810.0" y2="550" stroke="#e4e2ea"/>
+<text x="810.0" y="564" font-size="11" text-anchor="middle" fill="#55516a">1,250</text>
+<text x="220" y="96" font-size="13" text-anchor="end" fill="#17151f">add 30 s</text>
+<rect x="230" y="76" width="423.7" height="15" rx="2" fill="#3730a3"/>
+<text x="659.7" y="88" font-size="11" fill="#55516a">913 M/s</text>
+<rect x="230" y="94" width="339.2" height="15" rx="2" fill="#a9a5b8"/>
+<text x="575.2" y="106" font-size="11" fill="#55516a">731 M/s</text>
+<text x="220" y="148" font-size="13" text-anchor="end" fill="#17151f">subtract two epochs</text>
+<rect x="230" y="128" width="271.3" height="15" rx="2" fill="#3730a3"/>
+<text x="507.3" y="140" font-size="11" fill="#55516a">585 M/s</text>
+<rect x="230" y="146" width="80.2" height="15" rx="2" fill="#a9a5b8"/>
+<text x="316.2" y="158" font-size="11" fill="#55516a">173 M/s</text>
+<text x="220" y="200" font-size="13" text-anchor="end" fill="#17151f">compare two epochs</text>
+<rect x="230" y="180" width="67.6" height="15" rx="2" fill="#3730a3"/>
+<text x="303.6" y="192" font-size="11" fill="#55516a">146 M/s</text>
+<rect x="230" y="198" width="6.8" height="15" rx="2" fill="#a9a5b8"/>
+<text x="242.8" y="210" font-size="11" fill="#55516a">14.6 M/s</text>
+<text x="220" y="252" font-size="13" text-anchor="end" fill="#17151f">to seconds</text>
+<rect x="230" y="232" width="212.5" height="15" rx="2" fill="#3730a3"/>
+<text x="448.5" y="244" font-size="11" fill="#55516a">458 M/s</text>
+<rect x="230" y="250" width="149.7" height="15" rx="2" fill="#a9a5b8"/>
+<text x="385.7" y="262" font-size="11" fill="#55516a">323 M/s</text>
+<text x="220" y="304" font-size="13" text-anchor="end" fill="#17151f">from seconds</text>
+<rect x="230" y="284" width="282.6" height="15" rx="2" fill="#3730a3"/>
+<text x="518.6" y="296" font-size="11" fill="#55516a">609 M/s</text>
+<rect x="230" y="302" width="222.6" height="15" rx="2" fill="#a9a5b8"/>
+<text x="458.6" y="314" font-size="11" fill="#55516a">480 M/s</text>
+<text x="220" y="356" font-size="13" text-anchor="end" fill="#17151f">round to a minute</text>
+<rect x="230" y="336" width="118.5" height="15" rx="2" fill="#3730a3"/>
+<text x="354.5" y="348" font-size="11" fill="#55516a">255 M/s</text>
+<rect x="230" y="354" width="16.5" height="15" rx="2" fill="#a9a5b8"/>
+<text x="252.5" y="366" font-size="11" fill="#55516a">35.6 M/s</text>
+<text x="220" y="408" font-size="13" text-anchor="end" fill="#17151f">GPS week and time of week</text>
+<rect x="230" y="388" width="565.2" height="15" rx="2" fill="#3730a3"/>
+<text x="801.2" y="400" font-size="11" fill="#55516a">1218 M/s</text>
+<rect x="230" y="406" width="141.9" height="15" rx="2" fill="#a9a5b8"/>
+<text x="377.9" y="418" font-size="11" fill="#55516a">306 M/s</text>
+<text x="220" y="460" font-size="13" text-anchor="end" fill="#17151f">day of the week</text>
+<rect x="230" y="440" width="112.3" height="15" rx="2" fill="#3730a3"/>
+<text x="348.3" y="452" font-size="11" fill="#55516a">242 M/s</text>
+<rect x="230" y="458" width="93.4" height="15" rx="2" fill="#a9a5b8"/>
+<text x="329.4" y="470" font-size="11" fill="#55516a">201 M/s</text>
+<text x="220" y="512" font-size="13" text-anchor="end" fill="#17151f">next of a series</text>
+<rect x="230" y="492" width="60.8" height="15" rx="2" fill="#3730a3"/>
+<text x="296.8" y="504" font-size="11" fill="#55516a">131 M/s</text>
+<rect x="230" y="510" width="43.1" height="15" rx="2" fill="#a9a5b8"/>
+<text x="279.1" y="522" font-size="11" fill="#55516a">92.8 M/s</text>
+<rect x="20" y="578" width="10" height="10" rx="2" fill="#3730a3"/>
+<text x="34" y="587" font-size="11" fill="#17151f">leaptick 0.1.0</text>
+<rect x="170" y="578" width="10" height="10" rx="2" fill="#a9a5b8"/>
+<text x="184" y="587" font-size="11" fill="#17151f">hifitime 4.3.3</text>
+</g></svg>

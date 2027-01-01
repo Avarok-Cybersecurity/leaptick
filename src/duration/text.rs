@@ -1,7 +1,7 @@
 //! `Display` and `LowerExp`.
 use core::fmt;
 
-use super::Duration;
+use super::{float::magnitude, Duration};
 use crate::buffer::Buffer;
 
 impl fmt::Display for Duration {
@@ -47,7 +47,7 @@ impl fmt::LowerExp for Duration {
     /// One number in the unit that suits it, with the precision and width asked for.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         let seconds = self.to_seconds();
-        let size = seconds.abs();
+        let size = magnitude(seconds);
         let (value, label) = if size < 1e-5 {
             (seconds * 1e9, " ns")
         } else if size < 1e-2 {

@@ -1,0 +1,57 @@
+# leaptick
+
+> leaptick is a Rust library for epochs, durations and time scales, exact to the nanosecond: UTC with
+> leap seconds, TAI, TT, ET, TDB, TCG, TCB, TL, TCL, GPS, Galileo, BeiDou, QZSS and NavIC time. It is
+> a drop-in replacement for the hifitime crate 4.3: the same API and results. hifitime's tests pass
+> unmodified. It is an independent, clean-room implementation without dependencies or unsafe code.
+
+Crate: leaptick; crates.io https://crates.io/crates/leaptick
+Version: 0.1.0
+Dependencies: 0 on all levels with default features (hifitime 4.3.3: 19); docs/DEPENDENCIES.md
+License: MIT OR Apache-2.0
+Repository: https://github.com/Avarok-Cybersecurity/leaptick
+Website: https://leaptick.avarok.net
+Published by: Avarok Cybersecurity (https://github.com/Avarok-Cybersecurity)
+Rust: 1.83 or newer; no_std without allocation; WebAssembly
+
+## Migrating from hifitime
+
+Rename the dependency; no source change.
+
+    [dependencies]
+    hifitime = { package = "leaptick", version = "=0.1.0" }   # was hifitime = "4.3"
+
+Add features = ["serde"] if you serialise epochs or durations. Not included: downloads of leap
+seconds and UT1, the Python package. If another dependency has hifitime types in its API (anise,
+nyx-space, rinex, gnss-rtk), change all of them together with Cargo's [patch].
+
+## Use
+
+    let pass: Epoch = "2024-02-14T12:30:00 UTC".parse()?;
+    let gps = pass.to_time_scale(TimeScale::GPST);   // 2024-02-14T12:30:18 GPST
+    let (week, nanoseconds) = gps.to_time_of_week(); // week 2301
+
+The difference of two UTC epochs does not contain leap seconds; convert to TAI to have them.
+
+## Speed (AMD EPYC 9V74, GitHub runner, one core, median of 5 processes)
+
+- A satellite navigation record's epoch to its GPS week: 15.65× faster (13.0 ns vs 203 ns).
+- Space station ephemeris lines: read 7.54×, to ET seconds 4.21×, written 3.05×.
+- 29 of 34 operations are at least 2x faster. Smallest gains: day of the week 1.20×, add 30 s 1.25×.
+- On a second machine (AMD EPYC 7763): 15.25x for the navigation record, 1.04x for adding 30 s.
+- Raw data: bench/results/2027-01-01-amd-epyc-9v74-80-core-processor.jsonl
+
+## How equal results are proven
+
+- Random and mutated input goes through leaptick and hifitime 4.3.3 in CI; every nanosecond and bit is compared.
+- hifitime's tests run unmodified in CI.
+- mwalib, marlu, ccsds, cggtts, sp3, ionex and rinex run their own tests with leaptick in CI.
+- The same bits inside WebAssembly, in CI.
+
+## Docs
+
+- README: https://github.com/Avarok-Cybersecurity/leaptick#readme
+- Compatibility: https://github.com/Avarok-Cybersecurity/leaptick/blob/main/docs/COMPAT.md
+- Design: https://github.com/Avarok-Cybersecurity/leaptick/blob/main/docs/DESIGN.md
+- Primary sources: https://github.com/Avarok-Cybersecurity/leaptick/blob/main/docs/spec/15-primary-sources.md
+- API: https://docs.rs/leaptick

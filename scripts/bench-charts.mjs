@@ -64,7 +64,7 @@ const all = config.families.flatMap((f) => f.workloads).map((w) => {
 const weakest = all.reduce((least, w) => (w.ratio < least.ratio ? w : least));
 const twice = all.filter((w) => w.ratio >= 2).length;
 const [a, b] = pair(config.headline.workload);
-const headline = `${fmtRatio(a.ns, b.ns)} faster than ${theirs.label} from the ${config.headline.input} to GPS weeks (${fmtNs(a.ns)} against ${fmtNs(b.ns)} each)`;
+const headline = `${fmtRatio(a.ns, b.ns)} faster than ${theirs.label} from ${config.headline.input} (${fmtNs(a.ns)} against ${fmtNs(b.ns)})`;
 const summary = `${twice} of ${all.length} operations are at least twice as fast. The weakest result is "${weakest.label}", ${weakest.ratio.toFixed(2)}×.`;
 const loads = records.map((r) => r.load1);
 const links = config.inputs.map((file) => `[\`${file}\`](${file})`).join(', ');
