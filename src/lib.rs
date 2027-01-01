@@ -17,6 +17,7 @@ mod polynomial;
 #[cfg(feature = "serde")]
 mod serialize;
 mod sine;
+mod series;
 mod text;
 mod timescale;
 mod unit;
@@ -32,6 +33,7 @@ pub use errors::{DurationError, HifitimeError, ParsingError};
 pub use freq::{Freq, Frequencies};
 pub use month::MonthName;
 pub use polynomial::Polynomial;
+pub use series::TimeSeries;
 pub use timescale::TimeScale;
 pub use unit::{TimeUnits, Unit};
 pub use weekday::Weekday;
