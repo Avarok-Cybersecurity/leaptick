@@ -62,8 +62,9 @@ pub(crate) fn read(text: &str, format: &Format) -> Result<Epoch, HifitimeError> 
     for (at, found) in text.char_indices() {
         let last = at + 1 == text.len();
         let [first, second] = item.separators;
-        let bare = first.is_none();
-        let full = bare && found != 'Z' && (at + 1).checked_sub(start) == Some(field.width());
+        // Only its width ends such a field.
+        let fixed = first.is_none() && !item.optional;
+        let full = fixed && found != 'Z' && (at + 1).checked_sub(start) == Some(field.width());
         let end = if full {
             at + 1
         } else {
@@ -76,7 +77,7 @@ pub(crate) fn read(text: &str, format: &Format) -> Result<Epoch, HifitimeError> 
                 break;
             }
             let leading = match field {
-                Field::Of(Token::WeekdayDecimal) => !bare,
+                Field::Of(Token::WeekdayDecimal) => !fixed,
                 _ if field.is_word() => first == Some(found),
                 _ => true,
             };
@@ -94,7 +95,7 @@ pub(crate) fn read(text: &str, format: &Format) -> Result<Epoch, HifitimeError> 
                 text.len()
             } else {
                 if found != 'Z' {
-                    if !bare && first != Some(found) && second != Some(found) {
+                    if first.is_some() && first != Some(found) && second != Some(found) {
                         let source = ParsingError::UnexpectedCharacter {
                             found,
                             option1: first,

@@ -2,8 +2,10 @@
 mod counts;
 mod duration;
 mod epoch;
+mod formatted;
 mod inputs;
 mod report;
+mod rest;
 mod text;
 
 use inputs::Random;
@@ -32,11 +34,13 @@ macro_rules! both {
 
 type Part = (&'static str, fn(&mut Random, &mut Report));
 
-const PARTS: [Part; 4] = [
+const PARTS: [Part; 6] = [
     ("duration", duration::round),
     ("epoch", epoch::round),
     ("counts", counts::round),
     ("text", text::round),
+    ("formatted", formatted::round),
+    ("rest", rest::round),
 ];
 
 fn main() {
