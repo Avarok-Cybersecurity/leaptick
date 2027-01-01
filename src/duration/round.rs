@@ -1,5 +1,5 @@
 //! Rounding to a step.
-use super::Duration;
+use super::{Duration, CENTURY};
 use crate::Unit;
 
 impl Duration {
@@ -25,6 +25,16 @@ impl Duration {
 
     /// The nearest multiple of `duration`; halfway goes up.
     pub fn round(&self, duration: Self) -> Self {
+        if let (Some(count), 0, step @ 1..) =
+            (self.near_zero(), duration.centuries, duration.nanoseconds)
+        {
+            // Every number below stays under 2 centuries and a quarter, and so fits.
+            if step < CENTURY / 4 {
+                let over = count.rem_euclid(step as i64) as u64;
+                let up = if over < step - over { 0 } else { step as i64 };
+                return Self::from_truncated_nanoseconds(count - over as i64 + up);
+            }
+        }
         let (below, above) = self.neighbours(duration);
         if *self - below < (above - *self).abs() {
             below

@@ -16,8 +16,8 @@ mod month;
 mod polynomial;
 #[cfg(feature = "serde")]
 mod serialize;
-mod sine;
 mod series;
+mod sine;
 mod text;
 mod timescale;
 mod unit;

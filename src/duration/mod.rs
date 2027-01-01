@@ -65,6 +65,7 @@ impl Duration {
     }
 
     /// From a count of nanoseconds, which always fits.
+    #[inline]
     pub const fn from_truncated_nanoseconds(nanos: i64) -> Self {
         let century = CENTURY as i64;
         Self {
@@ -99,6 +100,15 @@ impl Duration {
     #[inline]
     pub const fn total_nanoseconds(&self) -> i128 {
         self.centuries as i128 * CENTURY as i128 + self.nanoseconds as i128
+    }
+
+    /// The number of nanoseconds of a duration from two centuries below zero to two above.
+    #[inline]
+    pub(crate) const fn near_zero(&self) -> Option<i64> {
+        match self.centuries {
+            -2..=1 => Some(self.centuries as i64 * CENTURY as i64 + self.nanoseconds as i64),
+            _ => None,
+        }
     }
 
     /// The number of nanoseconds, if it fits: about 292 years either way.

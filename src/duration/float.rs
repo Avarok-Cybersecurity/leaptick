@@ -9,6 +9,9 @@ const NOT_FINITE: &str = "Attempted to create a Duration from a non-finite numbe
 /// From here on every `f64` is a whole number.
 const ALL_WHOLE: f64 = 9_007_199_254_740_992.0;
 
+/// 2^63: smaller numbers fit an `i64`, which is faster to convert to than an `i128`.
+const I64_END: f64 = 9_223_372_036_854_775_808.0;
+
 macro_rules! from_unit {
     ($($name:ident $unit:ident $text:literal),*) => {$(
         #[doc = concat!("From ", $text, ", cut to whole nanoseconds.")]
@@ -35,7 +38,12 @@ impl Duration {
     #[inline]
     pub(crate) const fn from_unit(value: f64, unit: Unit) -> Self {
         assert!(value.is_finite(), "{}", NOT_FINITE);
-        Self::from_total_nanoseconds((value * unit.nanos() as f64) as i128)
+        let nanoseconds = value * unit.nanos() as f64;
+        if nanoseconds.abs() < I64_END {
+            Self::from_truncated_nanoseconds(nanoseconds as i64)
+        } else {
+            Self::from_total_nanoseconds(nanoseconds as i128)
+        }
     }
 
     /// The length in seconds. Below about 100 ns under zero, digits are lost: see the crate's
