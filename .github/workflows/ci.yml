@@ -108,7 +108,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
       - run: bash compat/run-upstream-suite.sh "$RUNNER_TEMP/upstream"
 
-  # Projects that use hifitime, built and tested with that one line of Cargo.toml changed.
+  # Projects that use hifitime, built and tested with that one line of Cargo.toml changed; rinex with
+  # its whole graph, because other crates share its epochs.
   dependents:
     name: dependent ${{ matrix.project }}
     runs-on: ubuntu-latest
@@ -119,6 +120,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - if: matrix.project == 'mwalib'
+        run: sudo apt-get update && sudo apt-get install -y libcfitsio-dev
       - run: bash compat/run-dependents.sh "$RUNNER_TEMP/dependents" "${{ matrix.project }}"
 
   fuzz:

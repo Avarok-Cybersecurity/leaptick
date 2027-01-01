@@ -2,8 +2,9 @@
 # Builds and tests real projects that use hifitime, with that one dependency line pointed at leaptick
 # and nothing else changed (`line`), or with everything in their build that asks for hifitime given
 # leaptick instead (`graph`), for projects that share its types with their dependencies. Their tests
-# run first with hifitime and then with leaptick, and every test has to end the same way. Each project is fetched at a pinned commit into the work directory
-# and is never committed here.
+# run first with hifitime and then with leaptick, and every test has to end the same way. Each project
+# is fetched at a pinned commit into the work directory and is never committed here. mwalib needs the
+# C library cfitsio.
 #
 # Usage: compat/run-dependents.sh <work-dir> [name ...]     (default: every project)
 set -euo pipefail
@@ -29,7 +30,7 @@ outcomes() {
   shift 2
   (cd "$dir" && cargo "$@" 2>&1) | tee "$file.log" | grep -E '^(error|test result)' || true
   { grep -oE '^test [^ ]+ (- .* )?\.\.\. (ok|FAILED|ignored)' "$file.log" || true; } | sort > "$file"
-  grep -q '^test result:' "$file.log" || { echo "::error::the tests did not run; see above" >&2; exit 1; }
+  grep -q '^test result:' "$file.log" || { tail -30 "$file.log"; echo "::error::the tests did not run"; exit 1; }
 }
 
 # renamed <dir>: leaptick as a package named hifitime, for cargo's [patch].
@@ -68,7 +69,8 @@ while IFS='|' read -r name how repo commit manifest args; do
   fi
   git -C "$top" fetch -q --depth 1 origin "$commit"
   git -C "$top" checkout -q --force "$commit"
-  git -C "$top" submodule update -q --init --depth 1
+  # Some name their submodules by an ssh address, which needs a key.
+  git -C "$top" -c url.https://github.com/.insteadOf=git@github.com: submodule update -q --init --depth 1
   dir="$top/$manifest"
   read -ra cargo_args <<<"$args"
   echo "$name with hifitime"

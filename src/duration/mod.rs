@@ -5,7 +5,7 @@ use crate::errors::DurationError;
 use crate::{HifitimeError, Unit, NANOSECONDS_PER_CENTURY as CENTURY};
 
 mod arith;
-mod float;
+pub(crate) mod float;
 mod parse;
 mod parts;
 mod round;

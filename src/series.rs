@@ -1,6 +1,7 @@
 //! [`TimeSeries`]: epochs at equal distances.
 use core::fmt;
 
+use crate::duration::float::magnitude;
 use crate::{Duration, Epoch};
 
 /// Epochs from a start to an end in steps, as an iterator. Every epoch is the start plus a whole
@@ -97,7 +98,7 @@ impl ExactSizeIterator for TimeSeries {
     /// The steps between start and end, as hifitime counts them: **not** the number of epochs, which
     /// is one more for an inclusive series. It stays the same while the series is walked.
     fn len(&self) -> usize {
-        let steps = (self.duration.to_seconds() / self.step.to_seconds()).abs();
+        let steps = magnitude(self.duration.to_seconds() / self.step.to_seconds());
         let whole = steps as usize;
         // `ceil` and `floor` of `f64` need `std`.
         if self.incl && steps > whole as f64 {

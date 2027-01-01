@@ -62,8 +62,13 @@ impl Duration {
     }
 }
 
+/// The value without its sign. `core` has `f64::abs` only from Rust 1.85 on.
+pub(crate) const fn magnitude(value: f64) -> f64 {
+    f64::from_bits(value.to_bits() & !(1 << 63))
+}
+
 fn is_whole(value: f64) -> bool {
-    value.abs() >= ALL_WHOLE || value as i64 as f64 == value
+    magnitude(value) >= ALL_WHOLE || value as i64 as f64 == value
 }
 
 const POWERS: [f64; 20] = [
