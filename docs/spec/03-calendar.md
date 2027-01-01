@@ -165,7 +165,23 @@ Variants `January` = 0 ... `December` = 11 (`repr(u8)`), `Default` = `January`.
 `From<u8>`: **1 to 12** map to January to December, every other value (0 and 13 to 255 included) to
 `January`. So `m as u8` and `From<u8>` differ by one. There is no conversion back. Text forms: files 04 and 05.
 
-## 9. Comparison with the crate
+## 9. Weekday arithmetic
+
+`n(w)` = 0 (Monday) ... 6 (Sunday). Results are weekdays by number.
+
+- `a + b` (both `Weekday`): `(n(a) + n(b)) mod 7`.
+- `a - b` (both `Weekday`) `-> Duration`: **`((n(b) - n(a)) mod 7)` days, 0 to 6, never negative**: the time
+  forward from `a` to `b`. Monday - Tuesday = 1 day, Tuesday - Monday = 6 days, equal days 0.
+- `a + k`, `k: u8`: `((n(a) + k) mod 256) mod 7`, so the plain `(n(a) + k) mod 7` as long as `n(a) + k <= 255`. The 21 pairs above that
+  are off by the wrap (Tuesday + 255 = Monday); a build with overflow checks panics there: `attempt to add with overflow`.
+- `a - k`, `k: u8`: read `k` as `i8` (128..=255 become -128..=-1); `d = n(a) - k` wrapped to `i8`; result `d mod 7`, non-negative.
+  Right for `k <= 127` only: Monday - 129 gives Tuesday instead of Friday. With overflow checks it panics when `d > 127`
+  (`attempt to subtract with overflow`).
+- `a += k`, `a -= k`: the same as `a = a + k`, `a = a - k`.
+
+All 49 pairs and all 1792 `(weekday, u8)` pairs were run for each operator, with and without overflow checks: 0 mismatches.
+
+## 10. Comparison with the crate
 
 | item | inputs | mismatches |
 |---|---|---|
