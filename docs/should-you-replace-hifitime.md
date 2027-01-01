@@ -46,8 +46,8 @@ a GPS week takes 13.0 ns instead of 203 ns. A day of observations has millions o
 believe me.
 
 **"You ran the benchmark yourself."** I did, on GitHub's machines, with a script and raw data that are public. The real inputs are an
-ephemeris of the space station and files of the International GNSS Service. The weak spots are public too: day of the week is only
-1.20× as fast, and add 30 s 1.25×.
+ephemeris of the space station and files of the International GNSS Service. The weak spots are public too: finding the day
+of the week is only 1.20× as fast, and adding a duration 1.25×. On a second machine, adding was no faster at all.
 
 **"My other crates use hifitime."** Then this is harder. If `anise`, `nyx-space` or `rinex` is in your build, their epochs and leaptick's
 are different types. All of them have to change together, which Cargo's `[patch]` can do. It is more than one line, and you

@@ -38,6 +38,7 @@ The difference of two UTC epochs does not contain leap seconds; convert to TAI t
 - A satellite navigation record's epoch to its GPS week: 15.65× faster (13.0 ns vs 203 ns).
 - Space station ephemeris lines: read 7.54×, to ET seconds 4.21×, written 3.05×.
 - 29 of 34 operations are at least 2x faster. Smallest gains: day of the week 1.20×, add 30 s 1.25×.
+- On a second machine (AMD EPYC 7763): 15.25x for the navigation record, 1.04x for adding 30 s.
 - Raw data: bench/results/2027-01-01-amd-epyc-9v74-80-core-processor.jsonl
 
 ## How equal results are proven

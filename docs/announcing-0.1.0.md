@@ -67,7 +67,7 @@ behaviour, without opening hifitime's source.
 
 ## What does this not prove?
 
-The timings come from one type of machine. Every operation takes less than a microsecond with either crate, so the difference shows with
+The timings come from two types of virtual machine, and on the second one adding a duration is no faster (1.04×). Every operation takes less than a microsecond with either crate, so the difference shows with
 millions of epochs. hifitime checks functions with a model checker, which leaptick does not. leaptick uses hifitime's formulas and is as accurate
 as they are, not more. It is new, and the differences a caller can notice are listed in the [compatibility table](COMPAT.md).
 

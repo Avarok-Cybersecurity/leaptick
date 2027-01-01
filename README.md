@@ -183,10 +183,10 @@ Machine: AMD EPYC 9V74 80-Core Processor, 4 logical cores, 16 GB, Linux 7.0.0-10
 
 ## What this does not prove
 
-- **Nanoseconds are small.** Each operation takes well under a microsecond with either crate. You notice the difference with
-  millions of epochs, or not at all.
+- **Nanoseconds are small.** Either crate takes well under a microsecond. You notice it with millions of epochs, or not at all.
 - **Simple arithmetic gains little.** Adding a duration, finding the weekday and turning an epoch into seconds were fast already.
-- **One kind of machine.** The tables come from one virtual machine. Ratios vary with the CPU.
+- **Two kinds of machine.** The tables come from one virtual machine. A second one, an [AMD EPYC 7763](bench/results/2027-01-01-amd-epyc-7763-64-core-processor.jsonl), gives
+  15.25× for the navigation records, and adding 30 s is no faster there (1.04×).
 - **Reading a file is more than reading its dates.** A parser that also reads numbers and builds tables gains less than the tables say.
 - **It is as accurate as hifitime, not more.** The formulas are the same on purpose. TDB is within about 35 µs of a fuller formula for the
   years 1972 to 2030. Whoever needs better needs an ephemeris.
