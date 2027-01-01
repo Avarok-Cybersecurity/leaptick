@@ -8,7 +8,7 @@ signature, traits and result, to the last nanosecond and the last bit of an `f64
 
 | hifitime 4.3.3 | leaptick | Notes |
 |---|---|---|
-| `Epoch`, all 200 functions, `duration` and `time_scale`, operators, every formatting trait | same | `now` on `wasm32-unknown-unknown` is an error: see below |
+| `Epoch`, every function, `duration` and `time_scale`, operators, every formatting trait | same | `now` on `wasm32-unknown-unknown` is an error: see below |
 | `Duration`, `Unit`, `Freq`, `TimeUnits`, `Frequencies` | same | |
 | `TimeScale`, its 14 scales, names and numbers | same | |
 | `Weekday`, `MonthName` | same | |
