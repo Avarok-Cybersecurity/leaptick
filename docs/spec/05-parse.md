@@ -9,8 +9,8 @@ Lengths and indexes are in bytes of UTF-8. "Trim" = `str::trim` (Unicode white s
 | type | accepted | error |
 |---|---|---|
 | `TimeScale` | after trim, case-sensitive: `TAI TT ET TDB UTC TCG TCB TL TCL`; `GPST GPS` -> GPST; `GST GAL` -> GST; `BDT BDS` -> BDT; `QZSST QZSS` -> QZSST; `IRNSST IRNSS IRN` -> IRNSST | `ParsingError::TimeSystem` |
-| `Weekday` | after trim, any case: the full name or its first three letters | `UnknownWeekday` |
-| `MonthName` | after trim, any case: the full name or its first three letters (`Sept` is not accepted) | `UnknownMonthName` |
+| `Weekday` | after trim: the full name or its first three letters, written `Capitalised`, `lower` or `UPPER` (`saTurday`, `sAT` are rejected) | `UnknownWeekday` |
+| `MonthName` | after trim: the same three spellings of the full name or its first three letters (`Sept` is rejected) | `UnknownMonthName` |
 
 `Format::from_str`: 04, section 3.
 
@@ -109,6 +109,7 @@ No input of this form panicked, in builds with and without overflow checks.
 | `Epoch::from_str`, mutated dates and random strings over digits, separators, letters, non-ASCII digits | 250 000 | 0 |
 | the same with overflow checks on | 250 000 | 0 |
 | `Epoch::from_gregorian_str`, same strings | 250 000 | 0 |
+| `Weekday`, `MonthName` names in random case | 20 000 each | 0 |
 | `JD`, `MJD`, `SEC` strings, all scales: acceptance, error, panic | 97 889 | 0 |
 | value of those strings = the constructor of section 3 | 1 560 000 | 0 |
 
