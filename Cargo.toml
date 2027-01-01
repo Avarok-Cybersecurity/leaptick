@@ -1,0 +1,35 @@
+[package]
+name = "leaptick"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.83"
+description = "Epochs and durations with nanosecond precision in UTC, TAI, TT, ET, TDB, GPS, Galileo and BeiDou time. A drop-in replacement for the hifitime crate 4.3 with no dependencies, no unsafe, no_std."
+license = "MIT OR Apache-2.0"
+authors = ["Thomas Braun"]
+repository = "https://github.com/Avarok-Cybersecurity/leaptick"
+homepage = "https://leaptick.avarok.net"
+documentation = "https://docs.rs/leaptick"
+readme = "README.md"
+keywords = ["time", "gps", "tai", "leap-seconds", "hifitime"]
+categories = ["date-and-time", "science", "no-std", "aerospace"]
+include = ["src/**/*", "Cargo.toml", "README.md", "LICENSE-MIT", "LICENSE-APACHE", "NOTICE", "CHANGELOG.md"]
+
+[workspace]
+
+[features]
+default = ["std"]
+# The system clock, `String` results, leap second files and `std::error::Error`.
+std = []
+# `Serialize` and `Deserialize`. hifitime has them in its default features; here they are asked for.
+serde = ["dep:serde_core"]
+# Earth orientation data: `Ut1Provider` and the UT1 methods of `Epoch`.
+ut1 = ["std"]
+
+[dependencies]
+serde_core = { version = "1", default-features = false, optional = true }
+
+[lints.rust]
+missing_docs = "warn"
+
+[profile.release]
+codegen-units = 1
