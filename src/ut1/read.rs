@@ -69,7 +69,11 @@ fn contents_after_header(contents: &str) -> impl Iterator<Item = &str> {
 
 fn number(text: &str) -> Result<f64, NumberError> {
     let text = text.trim();
-    text.parse().map_err(|_| {
+    let value: Result<f64, _> = text.parse();
+    if value.as_ref().is_ok_and(|value| value.is_infinite()) {
+        return Err(NumberError::Overflow(0));
+    }
+    value.ok().filter(|value| value.is_finite()).ok_or_else(|| {
         let digits = text.trim_start_matches(['+', '-']);
         let bad = text
             .bytes()

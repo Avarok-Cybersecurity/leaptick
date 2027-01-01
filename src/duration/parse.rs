@@ -99,7 +99,8 @@ fn number_of(text: &str) -> Option<f64> {
         let whole = bytes.iter().fold(0, |value: i64, digit| value * 10 + i64::from(digit - b'0'));
         return Some(whole as f64);
     }
-    text.parse().ok()
+    // hifitime panics later for a number that is not finite.
+    text.parse().ok().filter(|value: &f64| value.is_finite())
 }
 
 /// The position of the unit in [`Duration::decompose`], without the sign.

@@ -168,3 +168,15 @@ pub fn format(text: &str) -> leaptick::efmt::Format {
         other => other.parse().unwrap(),
     }
 }
+
+/// What reading a text must give. Where hifitime panics, this crate has an error: see
+/// docs/COMPAT.md.
+#[allow(dead_code)]
+pub fn reading(ours: String, row: &[String]) -> (String, String) {
+    let expected = row.last().unwrap().clone();
+    if expected.starts_with("PANIC") {
+        assert!(ours.starts_with("ERR"), "{row:?}: {ours}");
+        return (expected.clone(), expected);
+    }
+    (ours, expected)
+}

@@ -176,10 +176,16 @@ fn count(text: &str, prefix: usize, make: Make) -> Result<Epoch, HifitimeError> 
         let details = "invalid character boundary for numeric portion";
         return Err(fail(ParsingError::UnknownFormat, details));
     }
-    // The scale can leave no room for a number, as in `SEC1IRN`.
+    // The scale can leave no room for a number, as in `SEC1IRN`, and the number can be `inf`:
+    // hifitime panics for both.
     let value = text
         .get(prefix..end)
         .and_then(|number| number.trim().parse().ok())
         .ok_or_else(|| fail(ParsingError::ValueError, "parsing as JD, MJD, or SEC"))?;
+    if !f64::is_finite(value) {
+        // An unsupported scale is reported first.
+        make(0.0, scale)?;
+        return Err(fail(ParsingError::ValueError, "parsing as JD, MJD, or SEC"));
+    }
     make(value, scale)
 }

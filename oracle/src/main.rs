@@ -32,6 +32,25 @@ macro_rules! both {
     };
 }
 
+/// The same for a body that reads text: see `Report::same_reading`.
+#[macro_export]
+macro_rules! reading {
+    ($report:expr, $what:expr, $input:expr, |$lib:ident| $body:expr) => {
+        $report.same_reading(
+            $what,
+            &$input,
+            || {
+                use leaptick as $lib;
+                $body.map_err(|error| format!("{error} {error:?}"))
+            },
+            || {
+                use hifitime as $lib;
+                $body.map_err(|error| format!("{error} {error:?}"))
+            },
+        )
+    };
+}
+
 type Part = (&'static str, fn(&mut Random, &mut Report));
 
 const PARTS: [Part; 6] = [

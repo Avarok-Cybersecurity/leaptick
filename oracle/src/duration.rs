@@ -1,7 +1,7 @@
 //! Durations: arithmetic, rounding, conversion, text.
-use crate::both;
 use crate::inputs::Random;
 use crate::report::Report;
+use crate::{both, reading};
 
 const TEXTS: [&str; 16] = [
     "1 d",
@@ -89,11 +89,9 @@ pub fn round(random: &mut Random, report: &mut Report) {
         (a.to_string(), format!("{a:?}"), format!("{a:e} {a:.precision$e}"))
     });
     let text = text(random);
-    both!(report, "duration from text", text, |x| {
-        text.parse::<x::Duration>()
-            .map(|duration| duration.to_parts())
-            .map_err(|error| format!("{error:?} {error}"))
-    });
+    reading!(report, "duration from text", text, |x| text
+        .parse::<x::Duration>()
+        .map(|duration| duration.to_parts()));
     both!(report, "duration json", a, |x| {
         let a = x::Duration::from_total_nanoseconds(a);
         let text = serde_json::to_string(&a).unwrap();

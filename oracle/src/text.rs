@@ -3,7 +3,7 @@ use crate::duration::mutate;
 use crate::epoch::{at, periodic};
 use crate::inputs::Random;
 use crate::report::Report;
-use crate::{both, epoch, parts};
+use crate::{both, epoch, parts, reading};
 
 const SCALES: [&str; 20] = [
     "UTC", "TAI", "TT", "ET", "TDB", "GPST", "GPS", "GST", "GAL", "BDT", "BDS", "QZSST", "QZSS",
@@ -126,23 +126,9 @@ fn count_text(random: &mut Random, report: &mut Report) {
         random.pick(&SCALES)
     );
     let text = mutate(random, text);
-    let ours = std::panic::catch_unwind(|| {
-        text.parse::<leaptick::Epoch>().map(|epoch| parts!(epoch)).map_err(|e| e.to_string())
-    });
-    let theirs = std::panic::catch_unwind(|| {
-        text.parse::<hifitime::Epoch>().map(|epoch| parts!(epoch)).map_err(|e| e.to_string())
-    });
-    match (&ours, &theirs) {
-        (Ok(ours), Ok(theirs)) => {
-            report.same("epoch from a count as text", &text, || ours.clone(), || theirs.clone())
-        }
-        (Err(_), Err(_)) => report.compared("epoch from a count as text"),
-        (Ok(Err(_)), Err(_)) => report
-            .named("a count without room for its number: an error here, a panic there", || {
-                format!("{text:?}")
-            }),
-        _ => report.same("epoch from a count as text", &text, || ours.is_ok(), || theirs.is_ok()),
-    }
+    reading!(report, "epoch from a count as text", text, |x| text
+        .parse::<x::Epoch>()
+        .map(|epoch| parts!(epoch)));
 }
 
 fn names(random: &mut Random, report: &mut Report) {

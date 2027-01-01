@@ -1,31 +1,9 @@
 //! Reading text with a format, and formats as constants.
 use crate::duration::mutate;
 use crate::inputs::Random;
-use crate::parts;
 use crate::report::Report;
 use crate::text::format_text;
-
-/// Reads with both. A panic of hifitime is a named difference if leaptick has an error there.
-macro_rules! attempt {
-    ($report:expr, $what:expr, $input:expr, |$lib:ident| $body:expr) => {{
-        let ours = std::panic::catch_unwind(|| {
-            use leaptick as $lib;
-            $body.map(|epoch| parts!(epoch)).map_err(|error| format!("{error} {error:?}"))
-        });
-        let theirs = std::panic::catch_unwind(|| {
-            use hifitime as $lib;
-            $body.map(|epoch| parts!(epoch)).map_err(|error| format!("{error} {error:?}"))
-        });
-        match (ours, theirs) {
-            (Ok(ours), Ok(theirs)) => $report.same($what, &$input, || ours, || theirs),
-            (Ok(Err(_)), Err(_)) => $report
-                .named("a text and a format that make hifitime panic: an error here", || {
-                    format!("{:?}", $input)
-                }),
-            (ours, theirs) => $report.same($what, &$input, || ours.is_ok(), || theirs.is_ok()),
-        }
-    }};
-}
+use crate::{parts, reading};
 
 const SCALES: [&str; 7] = ["UTC", "TAI", "GPST", "ET", "TT", "BDT", "XX"];
 
@@ -38,11 +16,11 @@ pub fn round(random: &mut Random, report: &mut Report) {
 }
 
 fn read(random: &mut Random, report: &mut Report, text: &str, format: &str) {
-    attempt!(report, "epoch from text in a format", (text, format), |x| {
-        x::Epoch::from_format_str(text, format)
+    reading!(report, "epoch from text in a format", (text, format), |x| {
+        x::Epoch::from_format_str(text, format).map(|epoch| parts!(epoch))
     });
     let constant = random.below(9);
-    attempt!(report, "epoch from text in a named format", (text, constant), |x| {
+    reading!(report, "epoch from text in a named format", (text, constant), |x| {
         use x::efmt::consts::*;
         let format = match constant {
             0 => ISO8601,
@@ -55,7 +33,7 @@ fn read(random: &mut Random, report: &mut Report, text: &str, format: &str) {
             7 => RFC2822,
             _ => RFC2822_LONG,
         };
-        x::Epoch::from_str_with_format(text, format)
+        x::Epoch::from_str_with_format(text, format).map(|epoch| parts!(epoch))
     });
 }
 

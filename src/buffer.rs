@@ -66,7 +66,15 @@ impl<const N: usize> Buffer<N> {
     /// The number without leading zeros.
     #[inline]
     pub(crate) fn number(&mut self, value: u64) {
-        self.padded(value, 1);
+        match value {
+            0..=9 => self.byte(b'0' + value as u8),
+            10..=99 => self.two(value as u32),
+            100..=999 => {
+                self.byte(b'0' + (value / 100) as u8);
+                self.two((value % 100) as u32);
+            }
+            _ => self.padded(value, 1),
+        }
     }
 
     /// The number with leading zeros up to `width` digits, at most 20.
@@ -122,6 +130,16 @@ impl<const N: usize> Buffer<N> {
 impl<const N: usize> fmt::Write for Buffer<N> {
     fn write_str(&mut self, text: &str) -> fmt::Result {
         self.text(text);
+        Ok(())
+    }
+
+    #[inline]
+    fn write_char(&mut self, character: char) -> fmt::Result {
+        if character.is_ascii() {
+            self.byte(character as u8);
+        } else {
+            self.text(character.encode_utf8(&mut [0; 4]));
+        }
         Ok(())
     }
 }

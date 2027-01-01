@@ -30,6 +30,25 @@ impl Report {
         }
     }
 
+    /// [`Report::same`] for reading text. That hifitime panics where leaptick has an error is the
+    /// one difference that is named.
+    pub fn same_reading<T: PartialEq + Debug>(
+        &mut self,
+        what: &str,
+        input: &dyn Debug,
+        ours: impl FnOnce() -> Result<T, String>,
+        theirs: impl FnOnce() -> Result<T, String>,
+    ) {
+        match (caught(ours), caught(theirs)) {
+            (Ok(Err(_)), Err(_)) => {
+                self.named("a text that makes hifitime panic: an error here", || {
+                    format!("{what}: {input:?}")
+                });
+            }
+            (ours, theirs) => self.same(what, input, || ours, || theirs),
+        }
+    }
+
     /// Counts one of the differences that docs/COMPAT.md names.
     pub fn named(&mut self, which: &'static str, example: impl FnOnce() -> String) {
         let (count, _) = self.named.entry(which).or_insert_with(|| (0, example()));

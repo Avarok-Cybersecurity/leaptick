@@ -85,6 +85,6 @@ fn composed_from_parts() {
 fn read_from_text() {
     check("duration_parse.csv", |row| {
         let text = row[1].replace('⇥', "\t").replace('⏎', "\n");
-        (outcome(|| result(text.parse::<Duration>(), show)), expected(row))
+        reading(outcome(|| result(text.parse::<Duration>(), show)), row)
     });
 }

@@ -25,12 +25,16 @@ macro_rules! names {
             /// Reads the English name or its first three letters: `Monday`, `monday` or `MONDAY`.
             fn from_str(text: &str) -> Result<Self, Self::Err> {
                 let text = text.trim();
+                let initial = text.bytes().next().ok_or(ParsingError::$unknown)?;
                 let one_case = !text.bytes().any(|byte| byte.is_ascii_uppercase())
                     || !text.bytes().any(|byte| byte.is_ascii_lowercase());
                 let same = |value: &Self| {
-                    [value.name(), value.short_name()].into_iter().any(|name| {
-                        name == text || (one_case && name.eq_ignore_ascii_case(text))
-                    })
+                    let name = match text.len() {
+                        3 => value.short_name(),
+                        _ => value.name(),
+                    };
+                    name.as_bytes()[0].eq_ignore_ascii_case(&initial)
+                        && (name == text || (one_case && name.eq_ignore_ascii_case(text)))
                 };
                 Self::ALL.into_iter().find(same).ok_or(ParsingError::$unknown)
             }

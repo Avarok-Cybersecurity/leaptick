@@ -18,26 +18,10 @@ fn run(row: &[String]) -> String {
 
 #[test]
 fn epochs_and_names() {
-    check("epoch_parse.csv", |row| {
-        let (ours, expected) = (outcome(|| run(row)), row.last().unwrap().clone());
-        // docs/COMPAT.md: a count without room for its number is an error here, not a panic.
-        if expected.starts_with("PANIC byte range") {
-            assert!(ours.contains("ValueError"), "{ours}");
-            return (expected.clone(), expected);
-        }
-        (ours, expected)
-    });
+    check("epoch_parse.csv", |row| reading(outcome(|| run(row)), row));
 }
 
 #[test]
 fn with_a_format() {
-    check("format_parse.csv", |row| {
-        let (ours, expected) = (outcome(|| run(row)), row.last().unwrap().clone());
-        // docs/COMPAT.md: no text makes this crate panic.
-        if expected.starts_with("PANIC") {
-            assert!(ours.starts_with("ERR"), "{row:?}: {ours}");
-            return (expected.clone(), expected);
-        }
-        (ours, expected)
-    });
+    check("format_parse.csv", |row| reading(outcome(|| run(row)), row));
 }
