@@ -1,0 +1,17 @@
+[package]
+name = "leaptick-oracle"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Runs leaptick and hifitime 4.3.3 on the same random inputs and compares every result."
+
+[workspace]
+
+[dependencies]
+hifitime = { version = "=4.3.3", features = ["ut1"] }
+leaptick = { path = "..", features = ["serde", "ut1"] }
+serde_json = "1"
+
+[profile.release]
+debug-assertions = true
+overflow-checks = true
