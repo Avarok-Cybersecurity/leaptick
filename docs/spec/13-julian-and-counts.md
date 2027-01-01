@@ -8,7 +8,7 @@ Observed with hifitime 4.3.3. `sat`, `sec`, `dur` as in 12.1, `G(s)` as in 10.3.
 ## 13.1 Two conversions carry everything
 
 **f64 to ns**: `days(y)` = `sat((y * 86400000000000.0) as i128)`: one rounding of the product, then
-truncation. In the same way ms use `1e6` and seconds `1e9`. Checked with 500,000 values for each unit.
+truncation. In the same way ms use `1e6` and seconds `1e9`. Checked with 1,000,000 values for each unit.
 
 **ns to f64**: `unit(n, u)` = `sec(n) * f(u)` with `f(u)` the f64 quotient `1.0 / (seconds in u)`:
 
@@ -44,7 +44,8 @@ values. `to_x(Unit::Nanosecond)` is therefore slightly below the integer count.
 | `from_jde_et(y)`, `from_jde_tdb(y)` | `{sat(days((y - 15020.0) - 2400000.5) - 32184935000), TAI}` |
 
 Notes:
-- The subtractions are f64 operations in this order. `y - 2415020.5` gives other results for 1 in 1600 values.
+- The subtractions are f64 operations in this order. `y - 2415020.5` gives the same for dates in 1900-2100
+  (1,000,000 values), but another result for about 1 in 500 values below 1e6.
 - `G'(S)` = `G(S)` except for TL and TCL, where `G'` = 2429913632184000000. The MJD and JD
   constructors of those two scales disagree by 32 s.
 - There are no `from_irnss_*` or `from_tcg_*`, `from_tcb_*`, `from_tl_*`, `from_tcl_*` constructors.

@@ -30,7 +30,7 @@ The constants of hifitime rows 1 to 13 are those of this file (1.422818 to 4.213
 Row 0 (1960-01-01, 1.417818) is not in this file, which starts in 1961; no primary source for it was found.
 
 **ITU-R TF.460-6 (2002)**, Annex 1, 2.1: "A positive or negative leap-second should be the last second of a UTC
-month"; 1.2: UTC - UT1 "should not exceed +-0.9 s". It labels the inserted second 23h 59m 60s (figures, annex 3).
+month"; 1.2: UTC - UT1 "should not exceed +-0.9 s". 2.2: it "begins at 23h 59m 60s and ends at 0h 0m 0s of the first day of the" next month.
 
 **POSIX** (IEEE Std 1003.1-2024, Issue 8, Base Definitions 4.19): seconds since the Epoch are
 `tm_sec + tm_min*60 + tm_hour*3600 + tm_yday*86400 + ...`, each day counted as 86400 s. hifitime's UNIX count: same.
@@ -114,7 +114,7 @@ all five zeros are Sundays by these documents.
 - Below eq. 19: T0 is "defined by the IAU [2024] such that the reading of TCL be 1977 January 1st, 0h 0m 32.184s when
   the reading of TCB be 1977 January 1st, 0h 0m 32.184s".
 - Eq. 47, p. 28: `TL = TCL + Df (TCL - TCL0) + const0`, three options; (iii): "there are only periodic variations
-  between TL and TT". Table 2, p. 29: mean rate of TCL against TT 6.8 x 10^-10, 58.7 us/day.
+  between TL and TT". Table 2, p. 30: mean rate of TCL against TT 6.8 x 10^-10, 58.7 us/day.
 - The paper discusses options. It is a proposal; no agreed definition of TL was found.
 
 | Difference | Size | Who would notice |
