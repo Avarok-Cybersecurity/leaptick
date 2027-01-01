@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 542" width="900" height="542" role="img" aria-label="Time scales">
+<rect width="900" height="542" fill="#15131d"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#f1eefb">Time scales</text>
+<text x="20" y="52" font-size="13" fill="#b9b2cf">Millions per second on one core, higher is better</text>
+<line x1="230.0" y1="70" x2="230.0" y2="498" stroke="#2e2a3b"/>
+<text x="230.0" y="512" font-size="11" text-anchor="middle" fill="#b9b2cf">0</text>
+<line x1="375.0" y1="70" x2="375.0" y2="498" stroke="#2e2a3b"/>
+<text x="375.0" y="512" font-size="11" text-anchor="middle" fill="#b9b2cf">100</text>
+<line x1="520.0" y1="70" x2="520.0" y2="498" stroke="#2e2a3b"/>
+<text x="520.0" y="512" font-size="11" text-anchor="middle" fill="#b9b2cf">200</text>
+<line x1="665.0" y1="70" x2="665.0" y2="498" stroke="#2e2a3b"/>
+<text x="665.0" y="512" font-size="11" text-anchor="middle" fill="#b9b2cf">300</text>
+<line x1="810.0" y1="70" x2="810.0" y2="498" stroke="#2e2a3b"/>
+<text x="810.0" y="512" font-size="11" text-anchor="middle" fill="#b9b2cf">400</text>
+<text x="220" y="96" font-size="13" text-anchor="end" fill="#f1eefb">UTC to TAI</text>
+<rect x="230" y="76" width="439.0" height="15" rx="2" fill="#a5b4fc"/>
+<text x="675.0" y="88" font-size="11" fill="#b9b2cf">303 M/s</text>
+<rect x="230" y="94" width="42.4" height="15" rx="2" fill="#6b6680"/>
+<text x="278.4" y="106" font-size="11" fill="#b9b2cf">29.2 M/s</text>
+<text x="220" y="148" font-size="13" text-anchor="end" fill="#f1eefb">GPST to UTC</text>
+<rect x="230" y="128" width="313.4" height="15" rx="2" fill="#a5b4fc"/>
+<text x="549.4" y="140" font-size="11" fill="#b9b2cf">216 M/s</text>
+<rect x="230" y="146" width="39.9" height="15" rx="2" fill="#6b6680"/>
+<text x="275.9" y="158" font-size="11" fill="#b9b2cf">27.5 M/s</text>
+<text x="220" y="200" font-size="13" text-anchor="end" fill="#f1eefb">UTC to GPST</text>
+<rect x="230" y="180" width="312.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="548.2" y="192" font-size="11" fill="#b9b2cf">215 M/s</text>
+<rect x="230" y="198" width="38.3" height="15" rx="2" fill="#6b6680"/>
+<text x="274.3" y="210" font-size="11" fill="#b9b2cf">26.4 M/s</text>
+<text x="220" y="252" font-size="13" text-anchor="end" fill="#f1eefb">UTC to Unix seconds</text>
+<rect x="230" y="232" width="512.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="748.2" y="244" font-size="11" fill="#b9b2cf">353 M/s</text>
+<rect x="230" y="250" width="7.6" height="15" rx="2" fill="#6b6680"/>
+<text x="243.6" y="262" font-size="11" fill="#b9b2cf">5.3 M/s</text>
+<text x="220" y="304" font-size="13" text-anchor="end" fill="#f1eefb">UTC to TDB seconds</text>
+<rect x="230" y="284" width="26.5" height="15" rx="2" fill="#a5b4fc"/>
+<text x="262.5" y="296" font-size="11" fill="#b9b2cf">18.3 M/s</text>
+<rect x="230" y="302" width="6.4" height="15" rx="2" fill="#6b6680"/>
+<text x="242.4" y="314" font-size="11" fill="#b9b2cf">4.4 M/s</text>
+<text x="220" y="356" font-size="13" text-anchor="end" fill="#f1eefb">ET to UTC</text>
+<rect x="230" y="336" width="51.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="287.2" y="348" font-size="11" fill="#b9b2cf">35.3 M/s</text>
+<rect x="230" y="354" width="16.4" height="15" rx="2" fill="#6b6680"/>
+<text x="252.4" y="366" font-size="11" fill="#b9b2cf">11.3 M/s</text>
+<text x="220" y="408" font-size="13" text-anchor="end" fill="#f1eefb">compare UTC with TT</text>
+<rect x="230" y="388" width="233.8" height="15" rx="2" fill="#a5b4fc"/>
+<text x="469.8" y="400" font-size="11" fill="#b9b2cf">161 M/s</text>
+<rect x="230" y="406" width="37.1" height="15" rx="2" fill="#6b6680"/>
+<text x="273.1" y="418" font-size="11" fill="#b9b2cf">25.6 M/s</text>
+<text x="220" y="460" font-size="13" text-anchor="end" fill="#f1eefb">TT from UTC</text>
+<rect x="230" y="440" width="218.3" height="15" rx="2" fill="#a5b4fc"/>
+<text x="454.3" y="452" font-size="11" fill="#b9b2cf">151 M/s</text>
+<rect x="230" y="458" width="35.8" height="15" rx="2" fill="#6b6680"/>
+<text x="271.8" y="470" font-size="11" fill="#b9b2cf">24.7 M/s</text>
+<rect x="20" y="526" width="10" height="10" rx="2" fill="#a5b4fc"/>
+<text x="34" y="535" font-size="11" fill="#f1eefb">leaptick 0.1.0</text>
+<rect x="170" y="526" width="10" height="10" rx="2" fill="#6b6680"/>
+<text x="184" y="535" font-size="11" fill="#f1eefb">hifitime 4.3.3</text>
+</g></svg>

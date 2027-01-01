@@ -1,6 +1,6 @@
 {
   "name": "leaptick",
-  "inputs": [],
+  "inputs": ["bench/results/2027-01-01-amd-epyc-9v74-80-core-processor.jsonl"],
   "contenders": [
     {
       "id": "leaptick",
@@ -13,7 +13,7 @@
   ],
   "headline": {
     "workload": "real-navigation-to-gps-week",
-    "input": "navigation records of a day of GPS, Galileo, BeiDou, GLONASS, QZSS, NavIC and SBAS"
+    "input": "the epoch of a satellite navigation record to its GPS week"
   },
   "families": [
     {

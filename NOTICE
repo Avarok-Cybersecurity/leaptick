@@ -1,0 +1,19 @@
+leaptick is an independent implementation of epochs, durations and time scales, written from a
+clean-room behavioural specification (docs/spec/) and from the published standards it cites.
+
+Its public API and its results are compatible with the hifitime crate 4.3.3, which is licensed
+under MPL-2.0. No code, comments, tests or documentation text was taken from that crate or from any
+other copyleft project. The specification was written by two separate authors from hifitime's
+published API documentation, its metadata, primary sources and black-box runs; docs/spec/SOURCES-A.md
+and SOURCES-B.md list every source and every incident. The implementer worked from that
+specification and from further black-box runs, and never read the source of hifitime.
+
+hifitime 4.3.3 is used, unmodified from crates.io, only as a development-time black-box oracle and as
+a benchmark baseline in the unpublished programs under oracle/ and bench/. Its tests, and projects
+that depend on it, are downloaded at pinned versions and run in CI (compat/). None of these is part
+of any published build of leaptick, and none is committed here.
+
+bench/inputs holds the date columns of public files of NASA and of the International GNSS Service;
+bench/inputs/README.md names them and how to cite them. They are not part of the published crate.
+
+The brand assets under assets/ are leaptick's own.

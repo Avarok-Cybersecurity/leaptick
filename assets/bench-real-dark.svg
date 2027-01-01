@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 438" width="900" height="438" role="img" aria-label="Epochs of published data files">
+<rect width="900" height="438" fill="#15131d"/>
+<g font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="20" y="30" font-size="18" font-weight="600" fill="#f1eefb">Epochs of published data files</text>
+<text x="20" y="52" font-size="13" fill="#b9b2cf">Millions per second on one core, higher is better</text>
+<line x1="230.0" y1="70" x2="230.0" y2="394" stroke="#2e2a3b"/>
+<text x="230.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">0</text>
+<line x1="346.0" y1="70" x2="346.0" y2="394" stroke="#2e2a3b"/>
+<text x="346.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">20</text>
+<line x1="462.0" y1="70" x2="462.0" y2="394" stroke="#2e2a3b"/>
+<text x="462.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">40</text>
+<line x1="578.0" y1="70" x2="578.0" y2="394" stroke="#2e2a3b"/>
+<text x="578.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">60</text>
+<line x1="694.0" y1="70" x2="694.0" y2="394" stroke="#2e2a3b"/>
+<text x="694.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">80</text>
+<line x1="810.0" y1="70" x2="810.0" y2="394" stroke="#2e2a3b"/>
+<text x="810.0" y="408" font-size="11" text-anchor="middle" fill="#b9b2cf">100</text>
+<text x="220" y="96" font-size="13" text-anchor="end" fill="#f1eefb">space station ephemeris, read</text>
+<rect x="230" y="76" width="168.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="404.2" y="88" font-size="11" fill="#b9b2cf">29.0 M/s</text>
+<rect x="230" y="94" width="22.3" height="15" rx="2" fill="#6b6680"/>
+<text x="258.3" y="106" font-size="11" fill="#b9b2cf">3.8 M/s</text>
+<text x="220" y="148" font-size="13" text-anchor="end" fill="#f1eefb">the same, to ET seconds</text>
+<rect x="230" y="128" width="58.7" height="15" rx="2" fill="#a5b4fc"/>
+<text x="294.7" y="140" font-size="11" fill="#b9b2cf">10.1 M/s</text>
+<rect x="230" y="146" width="14.0" height="15" rx="2" fill="#6b6680"/>
+<text x="250.0" y="158" font-size="11" fill="#b9b2cf">2.4 M/s</text>
+<text x="220" y="200" font-size="13" text-anchor="end" fill="#f1eefb">the same, written</text>
+<rect x="230" y="180" width="82.9" height="15" rx="2" fill="#a5b4fc"/>
+<text x="318.9" y="192" font-size="11" fill="#b9b2cf">14.3 M/s</text>
+<rect x="230" y="198" width="27.2" height="15" rx="2" fill="#6b6680"/>
+<text x="263.2" y="210" font-size="11" fill="#b9b2cf">4.7 M/s</text>
+<text x="220" y="252" font-size="13" text-anchor="end" fill="#f1eefb">navigation records to GPS week</text>
+<rect x="230" y="232" width="446.3" height="15" rx="2" fill="#a5b4fc"/>
+<text x="682.3" y="244" font-size="11" fill="#b9b2cf">76.9 M/s</text>
+<rect x="230" y="250" width="28.5" height="15" rx="2" fill="#6b6680"/>
+<text x="264.5" y="262" font-size="11" fill="#b9b2cf">4.9 M/s</text>
+<text x="220" y="304" font-size="13" text-anchor="end" fill="#f1eefb">the same, to UTC text</text>
+<rect x="230" y="284" width="99.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="335.2" y="296" font-size="11" fill="#b9b2cf">17.1 M/s</text>
+<rect x="230" y="302" width="16.5" height="15" rx="2" fill="#6b6680"/>
+<text x="252.5" y="314" font-size="11" fill="#b9b2cf">2.8 M/s</text>
+<text x="220" y="356" font-size="13" text-anchor="end" fill="#f1eefb">satellite clock epochs, built</text>
+<rect x="230" y="336" width="554.2" height="15" rx="2" fill="#a5b4fc"/>
+<text x="790.2" y="348" font-size="11" fill="#b9b2cf">95.6 M/s</text>
+<rect x="230" y="354" width="31.0" height="15" rx="2" fill="#6b6680"/>
+<text x="267.0" y="366" font-size="11" fill="#b9b2cf">5.3 M/s</text>
+<rect x="20" y="422" width="10" height="10" rx="2" fill="#a5b4fc"/>
+<text x="34" y="431" font-size="11" fill="#f1eefb">leaptick 0.1.0</text>
+<rect x="170" y="422" width="10" height="10" rx="2" fill="#6b6680"/>
+<text x="184" y="431" font-size="11" fill="#f1eefb">hifitime 4.3.3</text>
+</g></svg>

@@ -9,8 +9,8 @@ With default features, on all levels, run-time and build-time, on 64-bit Linux, 
 
 Count them: a project with the one dependency, then `cargo tree -e normal,build --prefix none | sort -u`.
 
-Every package in a build is a place where somebody else's mistake or stolen account can reach you. Three of
-hifitime's 19 are procedural macros, which run on your machine while it compiles. leaptick has none, and no
+Every package in a build is a place where somebody else's mistake or stolen account can reach you. Two of
+hifitime's 19 are procedural macros and six have build scripts, both of which run on your machine while it compiles. leaptick has none, and no
 build script.
 
 ## The one that can be asked for

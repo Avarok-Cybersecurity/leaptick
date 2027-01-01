@@ -1,0 +1,152 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: format, clippy, guards, charts, docs
+    runs-on: ubuntu-latest
+    env:
+      RUSTDOCFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo fmt --all -- --check
+      - run: bash scripts/guards.sh
+      - run: node scripts/bench-charts.mjs --check
+      - run: cargo clippy --all-targets --features serde,ut1 --locked -- -D warnings
+      - run: cargo clippy --no-default-features --locked -- -D warnings
+      - run: cargo fmt --manifest-path oracle/Cargo.toml -- --check
+      - run: cargo fmt --manifest-path bench/Cargo.toml -- --check
+      - run: cargo clippy --manifest-path oracle/Cargo.toml --all-targets --locked -- -D warnings
+      - run: cargo clippy --manifest-path bench/Cargo.toml --all-targets --locked -- -D warnings
+      - run: cargo doc --no-deps --features serde,ut1 --locked
+
+  test:
+    name: test ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo test --features serde,ut1 --locked
+      - run: cargo test --release --features serde,ut1 --locked
+      - run: cargo run --example time_scales --locked
+
+  wasm:
+    name: the same bits inside WebAssembly
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: node scripts/wasm/check.mjs
+
+  # Each feature alone and none at all, as dependents choose them, on the oldest supported Rust.
+  # The last target has no operating system: it shows that the crate needs neither `std` nor `alloc`.
+  features:
+    name: features on Rust 1.83
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: "1.83.0"
+          targets: thumbv6m-none-eabi
+      - run: |
+          cargo +1.83.0 build --locked
+          for features in "" std serde ut1 "serde,ut1"; do
+            cargo +1.83.0 build --locked --no-default-features --features "$features"
+          done
+          cargo +1.83.0 build --locked --no-default-features --target thumbv6m-none-eabi
+
+  # The same random inputs through this library and hifitime 4.3.3: every result equal, or a
+  # difference that docs/COMPAT.md names.
+  oracle:
+    name: same results as hifitime 4.3.3
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: oracle
+      - run: cargo run --release --locked --manifest-path oracle/Cargo.toml -- all 50000 "${{ github.run_id }}"
+
+  upstream:
+    name: tests of hifitime 4.3.3, unmodified
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - run: bash compat/run-upstream-suite.sh "$RUNNER_TEMP/upstream"
+
+  # Projects that use hifitime, built and tested with that one line of Cargo.toml changed.
+  dependents:
+    name: dependent ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [mwalib, ccsds, cggtts, sp3, ionex, marlu, rinex]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - run: bash compat/run-dependents.sh "$RUNNER_TEMP/dependents" "${{ matrix.project }}"
+
+  fuzz:
+    name: fuzz ${{ matrix.target }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [read, compute]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: nightly
+      - run: cargo install cargo-fuzz --locked
+      - run: cargo +nightly fuzz run "${{ matrix.target }}" -- -max_total_time=120
+
+  deny:
+    name: cargo-deny
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+
+  publish-dry-run:
+    name: publish dry run
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+      - run: cargo publish -p leaptick --dry-run --locked

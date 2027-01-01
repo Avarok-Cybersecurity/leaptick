@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+type: software
+title: "leaptick"
+abstract: >-
+  Epochs, durations and time scales for science and satellite navigation in Rust, exact to the
+  nanosecond: UTC with leap seconds, TAI, TT, ET, TDB, TCG, TCB, GPS, Galileo, BeiDou, QZSS and NavIC
+  time. A drop-in replacement for the hifitime crate 4.3 without dependencies or unsafe code.
+authors:
+  - family-names: "Braun"
+    given-names: "Thomas"
+version: "0.1.0"
+date-released: "2027-01-01"
+license: "MIT OR Apache-2.0"
+repository-code: "https://github.com/Avarok-Cybersecurity/leaptick"
+url: "https://leaptick.avarok.net"
+keywords:
+  - "time scales"
+  - "leap seconds"
+  - "epoch"
+  - "gnss"
+  - "astronomy"
+  - "rust"
