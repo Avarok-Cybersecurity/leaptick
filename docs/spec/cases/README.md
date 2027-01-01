@@ -28,3 +28,7 @@ fmttz(Formatter::with_timezone: epoch, offset, format or constant name)`.
 
 Parsing: `eparse(Epoch::from_str) tsparse(TimeScale::from_str) wparse(Weekday::from_str) mparse(MonthName::from_str)`; the enum results are the
 `Debug` text of the whole `Result`; `PANIC <message>` marks a panic.
+
+Series: `ser(i = inclusive or e = exclusive, start, end, step, calls)`: `calls` is a string of `f` (next) and `b` (next_back). Expected, separated by spaces:
+`size_hint/len`, first_epoch, last_epoch, one entry per call (`-` is None), size_hint afterwards.
+`serd(kind, start, end, step)`: tab-separated Display, Debug, `{:x}`, `{:X}`, `{:e}`, `{:E}`, `{:o}`, `{:p}`.
