@@ -32,3 +32,5 @@ Parsing: `eparse(Epoch::from_str) tsparse(TimeScale::from_str) wparse(Weekday::f
 Series: `ser(i = inclusive or e = exclusive, start, end, step, calls)`: `calls` is a string of `f` (next) and `b` (next_back). Expected, separated by spaces:
 `size_hint/len`, first_epoch, last_epoch, one entry per call (`-` is None), size_hint afterwards.
 `serd(kind, start, end, step)`: tab-separated Display, Debug, `{:x}`, `{:X}`, `{:e}`, `{:E}`, `{:o}`, `{:p}`.
+
+Parsing by format: `fparse(Epoch::from_format_str: text, format string) cparse(Epoch::from_str_with_format: text, name of a constant)`.
