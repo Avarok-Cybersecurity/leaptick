@@ -8,21 +8,30 @@
 //! hifitime = { package = "leaptick", version = "=0.1.0" }
 //! ```
 //!
-//! An [`Epoch`] is a moment, a [`Duration`] what lies between two of them, and a [`TimeScale`] says
-//! which clock counts. The difference of two epochs is the time that passed, leap seconds included,
-//! also if they are on different scales.
+//! An [`Epoch`] is a moment, a [`Duration`] a span of time, and a [`TimeScale`] says which clock
+//! counts.
 //!
 //! ```
 //! use leaptick::{Epoch, TimeScale, Unit};
 //!
-//! let before: Epoch = "2016-12-31T23:59:59 UTC".parse()?;
-//! let after: Epoch = "2017-01-01T00:00:00 UTC".parse()?;
-//! assert_eq!(after - before, Unit::Second * 2); // there was a leap second
-//!
-//! let gps = after.to_time_scale(TimeScale::GPST);
+//! let new_year: Epoch = "2017-01-01T00:00:00 UTC".parse()?;
+//! let gps = new_year.to_time_scale(TimeScale::GPST);
 //! assert_eq!(gps.to_string(), "2017-01-01T00:00:18 GPST");
-//! assert_eq!(gps, after); // the same moment
+//! assert_eq!(gps, new_year); // the same moment
+//! assert_eq!((new_year + Unit::Day * 1).to_rfc3339(), "2017-01-02T00:00:00+00:00");
 //! # Ok::<(), leaptick::HifitimeError>(())
+//! ```
+//!
+//! The difference of two epochs is counted on the scale of the first. UTC repeats or skips nothing
+//! in its count, so a leap second between two UTC epochs is **not** part of their difference; count
+//! on TAI, or any scale but UTC, to have it:
+//!
+//! ```
+//! # use leaptick::{Epoch, TimeScale, Unit};
+//! let minute_before = Epoch::from_gregorian_utc_hms(2016, 12, 31, 23, 59, 0);
+//! let new_year = Epoch::from_gregorian_utc_at_midnight(2017, 1, 1);
+//! assert_eq!(new_year - minute_before, Unit::Second * 60);
+//! assert_eq!(new_year.to_time_scale(TimeScale::TAI) - minute_before, Unit::Second * 61);
 //! ```
 //!
 //! # Features
