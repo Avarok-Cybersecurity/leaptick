@@ -1,0 +1,16 @@
+[package]
+name = "leaptick-bench"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Times leaptick and hifitime 4.3.3 on the same inputs."
+
+[workspace]
+
+[dependencies]
+hifitime = "=4.3.3"
+leaptick = { path = ".." }
+
+[profile.release]
+codegen-units = 1
+lto = "thin"

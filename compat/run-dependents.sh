@@ -16,7 +16,7 @@ projects='mwalib|https://github.com/MWATelescope/mwalib|a182f67c0a3f5e6738a55724
 ccsds|https://github.com/bmflynn/ccsds-rs|101e38037cc519dd5a8f2ec02f6d892775b6e366|ccsds-lib|test --lib
 cggtts|https://github.com/nav-solutions/cggtts|4e450182725f200bce4fe8fe32c4276a6fe6f898|.|test --lib --features scheduler,tracker
 sp3|https://github.com/nav-solutions/sp3|5851df85e2bc0b52898fa61a1dddc9e79f76d57c|.|test --lib
-ionex|https://github.com/nav-solutions/ionex|203c1239ff766ac3a680a3913c3c0a98653b7e0a|.|test --lib --features log
+ionex|https://github.com/nav-solutions/ionex|203c1239ff766ac3a680a3913c3c0a98653b7e0a|.|test --lib --features qc,log
 marlu|https://github.com/MWATelescope/marlu|289b73fb433bb1b50be05b9613fe6b23ab0c8355|.|test --lib --no-default-features --features serde,approx
 anise|https://github.com/nyx-space/anise|3ca637eb84103755cac671ea44c38845a04694a0|anise|test --lib -- --skip metaload'
 

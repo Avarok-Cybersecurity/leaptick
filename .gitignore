@@ -5,5 +5,3 @@ node_modules/
 fuzz/corpus/
 fuzz/artifacts/
 fuzz/coverage/
-recordings/
-recordings.tar.zst

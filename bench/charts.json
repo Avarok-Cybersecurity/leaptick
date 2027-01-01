@@ -1,0 +1,180 @@
+{
+  "name": "leaptick",
+  "inputs": [],
+  "contenders": [
+    {
+      "id": "leaptick",
+      "label": "leaptick 0.1.0"
+    },
+    {
+      "id": "hifitime",
+      "label": "hifitime 4.3.3"
+    }
+  ],
+  "headline": {
+    "workload": "real-navigation-to-gps-week",
+    "input": "navigation records of a day of GPS, Galileo, BeiDou, GLONASS, QZSS, NavIC and SBAS"
+  },
+  "families": [
+    {
+      "id": "real",
+      "title": "Epochs of published data files",
+      "workloads": [
+        {
+          "id": "real-ephemeris-read",
+          "label": "space station ephemeris, read"
+        },
+        {
+          "id": "real-ephemeris-to-et",
+          "label": "the same, to ET seconds"
+        },
+        {
+          "id": "real-ephemeris-write",
+          "label": "the same, written"
+        },
+        {
+          "id": "real-navigation-to-gps-week",
+          "label": "navigation records to GPS week"
+        },
+        {
+          "id": "real-navigation-to-utc-text",
+          "label": "the same, to UTC text"
+        },
+        {
+          "id": "real-clocks-build",
+          "label": "satellite clock epochs, built"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "title": "Calendar and text",
+      "workloads": [
+        {
+          "id": "date-to-epoch",
+          "label": "date to epoch"
+        },
+        {
+          "id": "epoch-to-date",
+          "label": "epoch to date"
+        },
+        {
+          "id": "gps-epoch-to-utc-date",
+          "label": "GPS epoch to UTC date"
+        },
+        {
+          "id": "day-of-year",
+          "label": "day of the year"
+        },
+        {
+          "id": "read",
+          "label": "read ISO 8601"
+        },
+        {
+          "id": "read-rfc3339",
+          "label": "read RFC 3339"
+        },
+        {
+          "id": "read-format",
+          "label": "read with a format"
+        },
+        {
+          "id": "write",
+          "label": "write ISO 8601"
+        },
+        {
+          "id": "write-rfc3339",
+          "label": "write RFC 3339"
+        },
+        {
+          "id": "write-format",
+          "label": "write with a format"
+        },
+        {
+          "id": "write-duration",
+          "label": "write a duration"
+        }
+      ]
+    },
+    {
+      "id": "scales",
+      "title": "Time scales",
+      "workloads": [
+        {
+          "id": "utc-to-tai",
+          "label": "UTC to TAI"
+        },
+        {
+          "id": "gpst-to-utc",
+          "label": "GPST to UTC"
+        },
+        {
+          "id": "utc-to-gpst",
+          "label": "UTC to GPST"
+        },
+        {
+          "id": "utc-to-unix",
+          "label": "UTC to Unix seconds"
+        },
+        {
+          "id": "utc-to-tdb",
+          "label": "UTC to TDB seconds"
+        },
+        {
+          "id": "et-to-utc",
+          "label": "ET to UTC"
+        },
+        {
+          "id": "compare-utc-tt",
+          "label": "compare UTC with TT"
+        },
+        {
+          "id": "subtract-utc-tt",
+          "label": "TT from UTC"
+        }
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "title": "Arithmetic on one scale",
+      "workloads": [
+        {
+          "id": "add",
+          "label": "add 30 s"
+        },
+        {
+          "id": "subtract",
+          "label": "subtract two epochs"
+        },
+        {
+          "id": "compare",
+          "label": "compare two epochs"
+        },
+        {
+          "id": "to-seconds",
+          "label": "to seconds"
+        },
+        {
+          "id": "from-seconds",
+          "label": "from seconds"
+        },
+        {
+          "id": "round",
+          "label": "round to a minute"
+        },
+        {
+          "id": "gps-week",
+          "label": "GPS week and time of week"
+        },
+        {
+          "id": "weekday",
+          "label": "day of the week"
+        },
+        {
+          "id": "series",
+          "label": "next of a series"
+        }
+      ]
+    }
+  ]
+}
