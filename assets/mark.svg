@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="leaptick">
+  <title>leaptick</title>
+  <path d="M29 19 L29 10" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M41.5 13.35 L46 5.56" stroke="#c2570c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M42.86 27 L50.65 22.5" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M45 35 L54 35" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M42.86 43 L50.65 47.5" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M37 48.86 L41.5 56.65" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M29 51 L29 60" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M21 48.86 L16.5 56.65" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M15.14 43 L7.35 47.5" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M13 35 L4 35" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M15.14 27 L7.35 22.5" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M21 21.14 L16.5 13.35" stroke="#3730a3" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="29" cy="35" r="5" fill="#c2570c"/>
+</svg>

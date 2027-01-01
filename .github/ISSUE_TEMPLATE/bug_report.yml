@@ -1,0 +1,34 @@
+name: Bug report
+description: Output that differs from hifitime 4.3, a panic, or a slowdown.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The code, what you expected, and what leaptick gave instead.
+    validations:
+      required: true
+  - type: input
+    id: input
+    attributes:
+      label: Input
+      description: "The epoch, duration or text that shows the problem, with its time scale."
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: leaptick version or commit
+    validations:
+      required: true
+  - type: input
+    id: rustc
+    attributes:
+      label: rustc --version and target
+    validations:
+      required: true
+  - type: textarea
+    id: compat
+    attributes:
+      label: Output of hifitime 4.3 (if known)

@@ -119,7 +119,7 @@ fn names(random: &mut Random, report: &mut Report) {
             format!("{:?} {scale:?} {day:?}", Unit::from(code)),
             format!("{:?} {:?}", MonthName::from(code), Weekday::from(code as i8)),
             (scale.is_gnss(), parts!(scale.reference_epoch())),
-            format!("{}", serde_json::to_string(&(scale, day)).unwrap()),
+            serde_json::to_string(&(scale, day)).unwrap(),
             [value.GHz(), value.MHz(), value.kHz(), value.Hz(), Freq::GigaHertz * value]
                 .map(|d| d.to_parts()),
         )

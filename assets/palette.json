@@ -1,0 +1,9 @@
+{
+  "name": "leaptick",
+  "accent": { "light": "#3730a3", "dark": "#a5b4fc" },
+  "brand": { "light": "#9a4a00", "dark": "#fbbf24" },
+  "mark": {
+    "light": { "dial": "#3730a3", "leap": "#c2570c" },
+    "dark": { "dial": "#a5b4fc", "leap": "#fbbf24" }
+  }
+}
