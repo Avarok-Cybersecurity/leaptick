@@ -111,6 +111,17 @@ pub enum NumberError {
     Overflow(usize),
 }
 
+impl NumberError {
+    /// The same error in a text with this many bytes before the digits.
+    pub(crate) const fn moved(self, by: usize) -> Self {
+        match self {
+            Self::Empty(at) => Self::Empty(at + by),
+            Self::InvalidDigit(at) => Self::InvalidDigit(at + by),
+            Self::Overflow(at) => Self::Overflow(at + by),
+        }
+    }
+}
+
 impl fmt::Display for DurationError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {

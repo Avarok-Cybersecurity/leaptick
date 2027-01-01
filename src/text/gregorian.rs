@@ -79,8 +79,16 @@ pub(super) fn whole_number(text: &str) -> Result<u32, NumberError> {
     Ok(value)
 }
 
+/// A whole number with an optional sign.
+pub(super) fn signed_number(text: &str) -> Result<i32, NumberError> {
+    let digits = text.strip_prefix(['+', '-']).unwrap_or(text);
+    let signs = text.len() - digits.len();
+    let value = whole_number(digits).map_err(|error| error.moved(signs))? as i32;
+    Ok(if text.starts_with('-') { -value } else { value })
+}
+
 /// The digits after the point as nanoseconds; those after the ninth are cut off.
-fn nanoseconds(text: &str) -> Result<u32, NumberError> {
+pub(super) fn nanoseconds(text: &str) -> Result<u32, NumberError> {
     let all_digits = text.bytes().all(|byte| byte.is_ascii_digit());
     let text = if all_digits { &text[..text.len().min(9)] } else { text };
     let value = whole_number(text)?;

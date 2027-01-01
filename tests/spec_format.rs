@@ -4,21 +4,6 @@ use common::*;
 use leaptick::efmt::{consts, Format, Formatter};
 use leaptick::{MonthName, TimeScale, Weekday};
 
-fn format(text: &str) -> Format {
-    match text {
-        "ISO8601" => consts::ISO8601,
-        "ISO8601_FLEX" => consts::ISO8601_FLEX,
-        "ISO8601_STD" => consts::ISO8601_STD,
-        "ISO8601_DATE" => consts::ISO8601_DATE,
-        "ISO8601_ORDINAL" => consts::ISO8601_ORDINAL,
-        "RFC3339" => consts::RFC3339,
-        "RFC3339_FLEX" => consts::RFC3339_FLEX,
-        "RFC2822" => consts::RFC2822,
-        "RFC2822_LONG" => consts::RFC2822_LONG,
-        other => other.parse().unwrap(),
-    }
-}
-
 fn run(row: &[String]) -> String {
     let e = || epoch(&row[1]);
     match row[0].as_str() {

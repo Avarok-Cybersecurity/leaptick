@@ -2,7 +2,8 @@
 use core::fmt;
 use core::str::FromStr;
 
-use crate::ParsingError;
+use crate::text::formatted;
+use crate::{Epoch, HifitimeError, ParsingError};
 
 /// The most items of a format.
 const ITEMS: usize = 16;
@@ -107,6 +108,21 @@ impl Format {
         self.items[self.len] = Some(Item { token, separators, optional });
         self.len += 1;
         self
+    }
+
+    #[inline]
+    pub(crate) fn item(&self, index: usize) -> Option<&Item> {
+        self.items.get(index)?.as_ref()
+    }
+
+    /// Reads an epoch in this format. A separator of an item has to follow it in the text; parts that
+    /// are missing at the end are zero, and the scale is UTC if there is no `%T` with a separator
+    /// behind it. docs/COMPAT.md lists what else is unusual about it.
+    ///
+    /// # Errors
+    /// If the text has another form, or if there is no such date.
+    pub fn parse(&self, s_in: &str) -> Result<Epoch, HifitimeError> {
+        formatted::read(s_in, self)
     }
 
     #[inline]

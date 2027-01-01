@@ -2,6 +2,7 @@
 use core::str::FromStr;
 
 use super::gregorian;
+use crate::efmt::Format;
 use crate::{Duration, Epoch, HifitimeError, ParsingError, TimeScale};
 
 pub(super) const fn fail(source: ParsingError, details: &'static str) -> HifitimeError {
@@ -41,6 +42,26 @@ impl Epoch {
             Some(epoch) => Ok(epoch),
             None => gregorian::read(s_in.trim()),
         }
+    }
+}
+
+impl Epoch {
+    /// Reads a text in a [`Format`]: see [`Format::parse`].
+    ///
+    /// # Errors
+    /// If the text has another form, or if there is no such date.
+    pub fn from_str_with_format(s_in: &str, format: Format) -> Result<Self, HifitimeError> {
+        format.parse(s_in)
+    }
+
+    /// Reads a text in the format that `format_str` describes, such as `%d %B %Y`.
+    ///
+    /// # Errors
+    /// If the description is not valid, or the text does not follow it.
+    pub fn from_format_str(s_in: &str, format_str: &str) -> Result<Self, HifitimeError> {
+        let format: Format =
+            format_str.parse().map_err(|source| fail(source, "when using format string"))?;
+        format.parse(s_in)
     }
 }
 

@@ -1,0 +1,139 @@
+//! Reading an epoch with a [`Format`]. The order of the rules is that of docs/spec/05b-format-parse.md,
+//! because it decides what an unusual text means.
+use core::ops::Range;
+
+use super::parts::Parts;
+use super::read::fail;
+use crate::efmt::format::{Format, Item, Token};
+use crate::{Epoch, HifitimeError, ParsingError};
+
+/// What the next piece of text is. The minutes of an offset have no item of their own.
+#[derive(Clone, Copy, PartialEq)]
+pub(super) enum Field {
+    Of(Token),
+    OffsetMinutes,
+}
+
+impl Field {
+    const fn is_name(self) -> bool {
+        use Token::{MonthName, MonthNameShort, Weekday, WeekdayShort};
+        matches!(self, Self::Of(Weekday | WeekdayShort | MonthName | MonthNameShort))
+    }
+
+    const fn is_scale(self) -> bool {
+        matches!(self, Self::Of(Token::Timescale))
+    }
+
+    /// Whether it is not a number.
+    const fn is_word(self) -> bool {
+        self.is_name() || self.is_scale()
+    }
+
+    /// The number of digits of a field that no separator ends.
+    const fn width(self) -> usize {
+        use Token::*;
+        match self {
+            Self::Of(Year) => 4,
+            Self::Of(Month | Day | Hour | Minute | Second | YearShort | OffsetHours)
+            | Self::OffsetMinutes => 2,
+            Self::Of(DayOfYearInteger) => 3,
+            Self::Of(WeekdayDecimal) => 1,
+            _ => usize::MAX,
+        }
+    }
+}
+
+/// A piece of the text. hifitime panics if it starts after its end, which `%S%z` can lead to.
+fn piece(text: &str, range: Range<usize>) -> Result<&str, HifitimeError> {
+    text.get(range).ok_or_else(|| fail(ParsingError::ISO8601, "invalid character boundary"))
+}
+
+pub(crate) fn read(text: &str, format: &Format) -> Result<Epoch, HifitimeError> {
+    let text = text.trim();
+    let Some(mut item) = format.item(0) else {
+        return Err(fail(ParsingError::NothingToParse, "format string contains no tokens"));
+    };
+    let mut parts = Parts::in_utc();
+    let mut field = Field::Of(item.token);
+    let mut before: &Item = item;
+    let mut next = format.item(1);
+    let mut following = 2;
+    let mut start = 0;
+    for (at, found) in text.char_indices() {
+        let last = at + 1 == text.len();
+        let [first, second] = item.separators;
+        let bare = first.is_none();
+        let full = bare && found != 'Z' && (at + 1).checked_sub(start) == Some(field.width());
+        let end = if full {
+            at + 1
+        } else {
+            let numeric = found.is_ascii_digit() || found.is_numeric();
+            if numeric && !last {
+                continue;
+            }
+            let skipped = at == start && before.separators[1].is_none_or(|other| other == found);
+            if skipped && last && field.is_name() {
+                break;
+            }
+            let leading = match field {
+                Field::Of(Token::WeekdayDecimal) => !bare,
+                _ if field.is_word() => first == Some(found),
+                _ => true,
+            };
+            if skipped && !numeric && leading {
+                start += 1;
+                continue;
+            }
+            if field.is_word() && !last && first != Some(found) {
+                continue;
+            }
+            if last && field.is_scale() {
+                break;
+            }
+            if numeric {
+                text.len()
+            } else {
+                if found != 'Z' {
+                    if !bare && first != Some(found) && second != Some(found) {
+                        let source = ParsingError::UnexpectedCharacter {
+                            found,
+                            option1: first,
+                            option2: second,
+                        };
+                        return Err(fail(source, "when parsing from format string"));
+                    }
+                    if next.is_none() && !field.is_scale() {
+                        break;
+                    }
+                }
+                at
+            }
+        };
+        if field.is_scale() {
+            let unknown = |_| fail(ParsingError::TimeSystem, "when parsing from format string");
+            parts.scale = text[at..].parse().map_err(unknown)?;
+            break;
+        }
+        parts.set(field, piece(text, start..end)?)?;
+        if found == 'Z' {
+            break;
+        }
+        before = item;
+        start = at + 1;
+        let advanced = next.is_some();
+        item = next.unwrap_or(item);
+        next = format.item(following);
+        following += 1;
+        if field == Field::Of(Token::OffsetHours) {
+            field = Field::OffsetMinutes;
+        } else if advanced {
+            field = Field::Of(item.token);
+            if item.token == Token::OffsetHours {
+                let sign = if full { at + 1 } else { at };
+                start += usize::from(full);
+                parts.behind |= text.as_bytes().get(sign) == Some(&b'-');
+            }
+        }
+    }
+    parts.epoch()
+}
