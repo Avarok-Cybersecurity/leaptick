@@ -3,8 +3,6 @@
 # results. Reference: GeoHarness docs/project-sites.md.
 
 contact = "contact@avarok.net"
-# Until .avarok/site.json lists the published crate; remove it then.
-installCommand = "cargo add leaptick@=0.1.0"
 docsDirs = ["docs", "docs/design"]
 docsDescription = "The {name} documentation: item-by-item compatibility with {replaces.name} {replaces.version}, design notes, how equal results are checked and the benchmark method."
 homeCards = ["How it works", "What this does not prove"]
