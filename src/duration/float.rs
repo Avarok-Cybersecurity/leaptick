@@ -37,11 +37,11 @@ impl Duration {
 
     #[inline]
     pub(crate) const fn from_unit(value: f64, unit: Unit) -> Self {
-        assert!(value.is_finite(), "{}", NOT_FINITE);
         let nanoseconds = value * unit.nanos() as f64;
         if nanoseconds > -I64_END && nanoseconds < I64_END {
             Self::from_truncated_nanoseconds(nanoseconds as i64)
         } else {
+            assert!(value.is_finite(), "{}", NOT_FINITE);
             Self::from_total_nanoseconds(nanoseconds as i128)
         }
     }
