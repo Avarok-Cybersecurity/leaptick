@@ -40,6 +40,6 @@ cargo test --features serde,ut1
 cargo run --release --manifest-path oracle/Cargo.toml -- all 50000 1
 bash compat/run-upstream-suite.sh /tmp/upstream
 bash compat/run-dependents.sh /tmp/dependents
-cargo +nightly fuzz run read
+cargo +nightly fuzz run -a read
 node scripts/wasm/check.mjs
 ```

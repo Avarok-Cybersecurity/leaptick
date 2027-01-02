@@ -1,4 +1,5 @@
-//! Any two durations on any two scales: no panic, no overflow, and the laws that hold exactly.
+//! Any two durations on any two scales: no panic, no overflow, and the laws that hold exactly: sums and
+//! differences are those of the counts of nanoseconds, cut to the range.
 #![no_main]
 
 use leaptick::{Duration, Epoch, TimeScale, TimeSeries};
@@ -10,6 +11,12 @@ fuzz_target!(|input: (i16, u64, i16, u64, u8, u8)| {
     assert_eq!(a + b, b + a);
     assert_eq!(a.cmp(&b), a.total_nanoseconds().cmp(&b.total_nanoseconds()));
     assert_eq!(Duration::from_total_nanoseconds(a.total_nanoseconds()), a);
+    let (total, other) = (a.total_nanoseconds(), b.total_nanoseconds());
+    assert_eq!(a + b, Duration::from_total_nanoseconds(total + other));
+    assert_eq!(a - b, Duration::from_total_nanoseconds(total - other));
+    if let Ok(nanoseconds) = i64::try_from(total) {
+        assert_eq!(Duration::from_truncated_nanoseconds(nanoseconds), a);
+    }
     let _ = (a.round(b), a.floor(b), a.ceil(b), a.approx(), a.decompose(), a * 7, a * 0.37);
 
     let (from, to) = (TimeScale::from(from), TimeScale::from(to));

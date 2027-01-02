@@ -23,3 +23,13 @@ Rules the code keeps:
   content or the count.
 - **No panic on text.** A text from outside gives an epoch or an error. Two fuzz targets look for panics on every change.
 - **Whole numbers, and never a wrap.** Counting is exact, and a result out of range stops at the limit.
+
+## Fuzzing
+
+`fuzz/` holds two cargo-fuzz targets. Each runs for two minutes on every change and for half an hour every week, with
+overflow checks on, from the seeds and what earlier runs collected.
+
+- `compute`: any two durations on any two scales: the laws that hold exactly.
+- `read`: any text with any format: an epoch or a duration is the same once written and read again.
+
+Without a target: files of Earth orientation data (UT1), `serde`, and the almanac functions.
