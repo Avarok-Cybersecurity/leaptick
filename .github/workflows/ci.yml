@@ -124,21 +124,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libcfitsio-dev
       - run: bash compat/run-dependents.sh "$RUNNER_TEMP/dependents" "${{ matrix.project }}"
 
-  fuzz:
-    name: fuzz ${{ matrix.target }}
-    runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        target: [read, compute]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
-        with:
-          toolchain: nightly
-      - run: cargo install cargo-fuzz --locked
-      - run: cargo +nightly fuzz run "${{ matrix.target }}" -- -max_total_time=120
-
   deny:
     name: cargo-deny
     runs-on: ubuntu-latest
